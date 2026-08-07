@@ -22,6 +22,15 @@ npm run storybook
 
 That last command builds the component library and opens Storybook at `http://localhost:6006` with every component's variants, sizes, and states — this is the fastest way to see what actually exists today.
 
+No hosted environment or GitHub account is required to see your own changes — everything below works entirely on `localhost`.
+
+**What updates live vs. what needs a restart:** `npm run storybook` builds once at startup, then runs Storybook's own dev server on top of that build.
+
+- Editing a **story file** (`.stories.ts`) or a **stylesheet** (`gs-button.css`, any token file) hot-reloads instantly — save and the browser updates with no restart.
+- Editing a **component's logic** (`.tsx` — a new prop, new conditional rendering) does **not** hot-reload — Stencil needs to recompile first. Stop the server (`Ctrl+C`) and run `npm run storybook` again to see `.tsx` changes.
+
+If you're mostly tweaking colors, spacing, or props/variants (which covers most day-to-day design work), you'll rarely hit this. It only matters once you're changing what a component actually does.
+
 ## Local development commands
 
 ```bash
@@ -94,6 +103,14 @@ npm run test.e2e     # just the browser tier
 `gs-button.spec.tsx` is the concrete example to copy from — it covers default rendering, prop reflection, `href` switching `<button>` to `<a>`, `gsClick` firing on a real click, and `gsClick` **not** firing when `disabled` or `loading`. That last pair of tests matters more than it looks — an earlier version of this pattern had a real CSS specificity bug where a disabled button kept its variant colors, so the test suite checks the behavior, not just the visual.
 
 Use `render`, `h`, `describe`, `it`, `expect`, `vi` imported from `@stencil/vitest` — **not** `newSpecPage`/`newE2EPage`, which are Stencil's older, now-deprecated testing APIs and don't apply to this setup.
+
+### Testing a new component, in order
+
+1. `npm run storybook` — visual check as you build (see "Getting started" above for what hot-reloads live vs. needs a restart).
+2. Write a `.spec.tsx` alongside the component, copying `gs-button.spec.tsx`'s structure. Run just that tier while you work: `npm run test.spec`.
+3. Leave `npm run test.watch` running in a separate terminal alongside Storybook — instant pass/fail on every save, no need to re-run the command manually.
+4. If the component has real interactive behavior (keyboard nav, focus order), write a `.test.tsx` (browser tier) and run `npm run test.e2e`.
+5. Before opening a PR, run the full gate: `npm test`, `npm run lint`, `npm run typecheck`.
 
 ---
 

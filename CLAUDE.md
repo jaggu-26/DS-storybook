@@ -48,6 +48,7 @@ Framework versions are not yet confirmed for SHINC, Connect, or VO — treat the
 4. **Every component change ships with tests.** No exceptions, no "add tests later."
 5. **Never commit generated build output** (`dist/`, `www/`, `loader/`, Storybook's `storybook-static/`) or credentials of any kind.
 6. **Don't introduce new tooling casually.** Before adding a dependency beyond what's already in `package.json`, check `docs/architecture.md` — if it's not already a documented decision, flag it and explain why it's needed rather than adding it silently.
+7. **Read `README.md` at the start of any session in this repo, before doing anything else — don't wait to be asked.** Unlike this file, it isn't auto-loaded. It has the concrete, step-by-step component-creation and testing workflow (narrated in order, with real commands) that complements this file's condensed rules — especially important when helping someone (e.g. a designer) who isn't already familiar with the repo.
 
 ---
 
@@ -131,6 +132,7 @@ Use `gs-button` as the reference implementation for every step below.
    - `.test.tsx` (real Playwright browser, via the `browser` Vitest project): real click/keyboard behavior, focus management, and a basic automated accessibility check.
    - Pure logic with no component involved (a utility function) goes in a `.unit.ts` file instead — see `src/utils/utils.unit.ts` for a working example.
    - Run everything: `npm test`. Run one tier at a time: `npm run test.unit` / `npm run test.spec` / `npm run test.e2e`.
+   - While actively writing a component, leave `npm run test.watch` running in a terminal alongside `npm run storybook` — instant pass/fail on every save, instead of re-running the command manually each time.
 
 7. **Write Storybook stories**: at minimum `Playground` (full Controls for every prop), `Variants`, `Sizes`, `States` (disabled/loading/error as applicable). Follow the existing `gs-button.stories.ts` structure.
 
