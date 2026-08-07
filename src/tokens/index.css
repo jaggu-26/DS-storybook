@@ -1,0 +1,18 @@
+/*
+  Public token entry point — published as @geoservedmcc/design-system/tokens.css.
+  Import order is load-bearing: primitive -> semantic -> component. Never reverse it.
+
+  Values are ported from geoserves-pelagos-design-system (foundations/colors.css,
+  spacing.css, typography.css) — the existing production Pelagos design tokens —
+  not newly invented. See docs/design-tokens.md for the porting rationale.
+*/
+
+@import './primitive/color.css';
+@import './primitive/spacing.css';
+@import './primitive/typography.css';
+
+@import './semantic/color.css';
+@import './semantic/spacing.css';
+@import './semantic/typography.css';
+
+@import './components/button.css';

@@ -1,0 +1,10 @@
+/*
+  Minimal, deliberately small reset — applied once globally via stencil.config.ts's
+  globalStyle. Full CSS reset libraries are a deferred "Add Later" item (see docs/architecture.md).
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

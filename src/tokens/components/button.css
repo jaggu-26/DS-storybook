@@ -1,0 +1,16 @@
+/**
+ * Component-tier tokens for gs-button — ported from Pelagos's buttonTheme.js
+ * (geoserves-pelagos-design-system). Only values with no clean semantic-tier
+ * equivalent live here; everything else in gs-button.css references the
+ * semantic/primitive tiers directly.
+ */
+
+:root {
+  /* secondary variant's hover background doesn't match any existing semantic
+     or primitive scale step exactly — a genuine one-off from buttonTheme.js */
+  --gs-button-secondary-hover-bg: #dde7ff;
+
+  /* neutral variant's text color uses grey-500, which has no semantic alias
+     (text-secondary is grey-600, text-placeholder is grey-400) */
+  --gs-button-neutral-text: var(--gs-prim-grey-500);
+}

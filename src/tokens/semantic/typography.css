@@ -1,0 +1,83 @@
+/**
+ * Semantic typography tokens — ported verbatim from Pelagos's
+ * foundations/typography.css (geoserves-pelagos-design-system), with the
+ * mandatory --gs- prefix added. Includes Pelagos's composite text-style
+ * shorthand tokens (font: var(--gs-text-h1)) as an extension of this tier —
+ * they're global, not component-specific, so they don't belong in the
+ * component tier.
+ */
+
+:root {
+  /* Body */
+  --gs-font-body: var(--gs-prim-font-primary);
+  --gs-font-body-size: var(--gs-prim-font-size-md);
+  --gs-font-body-weight: var(--gs-prim-font-weight-regular);
+  --gs-font-body-line: var(--gs-prim-line-height-normal);
+
+  /* Body small */
+  --gs-font-body-sm-size: var(--gs-prim-font-size-sm);
+  --gs-font-body-sm-line: var(--gs-prim-line-height-relaxed);
+
+  /* Label */
+  --gs-font-label-size: var(--gs-prim-font-size-sm);
+  --gs-font-label-weight: var(--gs-prim-font-weight-semibold);
+  --gs-font-label-line: var(--gs-prim-line-height-tight);
+
+  /* Caption / helper */
+  --gs-font-caption-size: var(--gs-prim-font-size-xs);
+  --gs-font-caption-weight: var(--gs-prim-font-weight-regular);
+  --gs-font-caption-line: var(--gs-prim-line-height-normal);
+
+  /* Display */
+  --gs-font-display-1-size: var(--gs-prim-font-size-6xl);
+  --gs-font-display-1-weight: var(--gs-prim-font-weight-semibold);
+  --gs-font-display-1-line: var(--gs-prim-line-height-display-1);
+
+  --gs-font-display-2-size: var(--gs-prim-font-size-5xl);
+  --gs-font-display-2-weight-sb: var(--gs-prim-font-weight-semibold);
+  --gs-font-display-2-weight-rg: var(--gs-prim-font-weight-regular);
+  --gs-font-display-2-line: var(--gs-prim-line-height-display-2);
+
+  /* Headings */
+  --gs-font-heading-1-size: var(--gs-prim-font-size-4xl);
+  --gs-font-heading-1-weight: var(--gs-prim-font-weight-semibold);
+  --gs-font-heading-1-line: var(--gs-prim-line-height-heading-1);
+
+  --gs-font-heading-2-size: var(--gs-prim-font-size-3xl);
+  --gs-font-heading-2-weight: var(--gs-prim-font-weight-semibold);
+  --gs-font-heading-2-line: var(--gs-prim-line-height-tight);
+
+  --gs-font-heading-3-size: var(--gs-prim-font-size-2xl);
+  --gs-font-heading-3-weight: var(--gs-prim-font-weight-semibold);
+  --gs-font-heading-3-line: var(--gs-prim-line-height-tight);
+
+  --gs-font-heading-4-size: var(--gs-prim-font-size-xl);
+  --gs-font-heading-4-weight: var(--gs-prim-font-weight-semibold);
+  --gs-font-heading-4-line: var(--gs-prim-line-height-tight);
+
+  --gs-font-heading-5-size: var(--gs-prim-font-size-lg);
+  --gs-font-heading-5-weight: var(--gs-prim-font-weight-semibold);
+  --gs-font-heading-5-line: var(--gs-prim-line-height-tight);
+
+  /* Code */
+  --gs-font-code: var(--gs-prim-font-mono);
+  --gs-font-code-size: var(--gs-prim-font-size-sm);
+  --gs-font-code-weight: var(--gs-prim-font-weight-regular);
+
+  /* Composite text styles — font shorthand: weight size/line-height family */
+  --gs-text-display-1: 600 58px/52px var(--gs-prim-font-primary);
+  --gs-text-display-2-sb: 600 38px/40px var(--gs-prim-font-primary);
+  --gs-text-display-2-rg: 400 38px/40px var(--gs-prim-font-primary);
+
+  --gs-text-h1: 600 34px/44px var(--gs-prim-font-primary);
+  --gs-text-h2: 600 32px/40px var(--gs-prim-font-primary);
+  --gs-text-h3: 600 24px/32px var(--gs-prim-font-primary);
+  --gs-text-h4: 600 20px/28px var(--gs-prim-font-primary);
+  --gs-text-h5: 600 16px/24px var(--gs-prim-font-primary);
+
+  --gs-text-body-md: 400 14px/21px var(--gs-prim-font-primary);
+  --gs-text-body-sm: 400 12px/20px var(--gs-prim-font-primary);
+
+  --gs-text-label: 600 12px/16px var(--gs-prim-font-primary);
+  --gs-text-caption-1-sb: 600 12px/16px var(--gs-prim-font-primary);
+}

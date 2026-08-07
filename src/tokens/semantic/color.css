@@ -1,0 +1,52 @@
+/**
+ * Semantic color tokens — ported verbatim from Pelagos's foundations/colors.css
+ * (geoserves-pelagos-design-system), with the mandatory --gs- prefix added.
+ * Purpose-driven aliases. Reference primitives only — never a raw hex value here.
+ */
+
+:root {
+  /* Brand */
+  --gs-color-brand: var(--gs-prim-marine);
+  --gs-color-brand-hover: #1242d4;
+  --gs-color-brand-active: #0d3299;
+  --gs-color-brand-subtle: var(--gs-prim-blue-10);
+  --gs-color-brand-border: var(--gs-prim-blue-100);
+
+  /* Danger */
+  --gs-color-danger: var(--gs-prim-red-500);
+  --gs-color-danger-hover: var(--gs-prim-red-600);
+  --gs-color-danger-active: var(--gs-prim-red-700);
+  --gs-color-danger-subtle: var(--gs-prim-red-10);
+  --gs-color-danger-border: var(--gs-prim-red-100);
+
+  /* Warning */
+  --gs-color-warning: var(--gs-prim-yellow-500);
+  --gs-color-warning-hover: var(--gs-prim-yellow-600);
+  --gs-color-warning-subtle: var(--gs-prim-yellow-10);
+  --gs-color-warning-border: var(--gs-prim-yellow-100);
+
+  /* Success */
+  --gs-color-success: var(--gs-prim-green-600);
+  --gs-color-success-hover: var(--gs-prim-green-700);
+  --gs-color-success-subtle: var(--gs-prim-green-10);
+  --gs-color-success-border: var(--gs-prim-green-100);
+
+  /* Text */
+  --gs-color-text-default: var(--gs-prim-grey-900);
+  --gs-color-text-secondary: var(--gs-prim-grey-600);
+  --gs-color-text-placeholder: var(--gs-prim-grey-400);
+  --gs-color-text-disabled: var(--gs-prim-grey-300);
+  --gs-color-text-inverse: var(--gs-prim-white);
+  --gs-color-text-brand: var(--gs-color-brand);
+  --gs-color-text-danger: var(--gs-color-danger);
+
+  /* Surface */
+  --gs-color-surface-default: var(--gs-prim-white);
+  --gs-color-surface-subtle: var(--gs-prim-grey-10);
+  --gs-color-surface-overlay: var(--gs-prim-grey-50);
+
+  /* Border */
+  --gs-color-border-default: var(--gs-prim-grey-100);
+  --gs-color-border-subtle: var(--gs-prim-grey-50);
+  --gs-color-border-strong: var(--gs-prim-grey-200);
+}

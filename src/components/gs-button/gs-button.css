@@ -1,0 +1,188 @@
+/**
+ * gs-button styles — ported from Pelagos's buttonTheme.js + Button.scss
+ * (geoserves-pelagos-design-system). Every color/spacing value below traces
+ * back to a --gs-* token; see src/tokens/components/button.css for the two
+ * genuine one-off values that don't map to an existing semantic token.
+ */
+
+:host {
+  display: inline-block;
+  font-family: var(--gs-font-body);
+}
+
+:host([full-width]) {
+  display: block;
+  width: 100%;
+}
+
+.gs-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gs-prim-space-1);
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--gs-radius-sm);
+  font-family: inherit;
+  font-weight: var(--gs-prim-font-weight-semibold);
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.gs-button:focus-visible {
+  outline: 2px solid var(--gs-color-brand);
+  outline-offset: 2px;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────────── */
+
+:host([size='sm']) .gs-button {
+  height: var(--gs-prim-space-8);
+  padding-inline: var(--gs-prim-space-3);
+  font-size: var(--gs-prim-font-size-sm);
+}
+
+:host([size='md']) .gs-button {
+  height: var(--gs-prim-space-10);
+  padding-inline: var(--gs-prim-space-4);
+  font-size: var(--gs-font-body-size);
+}
+
+:host([size='lg']) .gs-button {
+  height: var(--gs-prim-space-12);
+  padding-inline: var(--gs-prim-space-6);
+  font-size: var(--gs-prim-font-size-lg);
+}
+
+/* ── Variants ──────────────────────────────────────────────────────────── */
+
+:host([variant='primary']) .gs-button {
+  background: var(--gs-color-brand);
+  color: var(--gs-prim-white);
+}
+:host([variant='primary']) .gs-button:hover {
+  background: var(--gs-color-brand-hover);
+}
+:host([variant='primary']) .gs-button:active {
+  background: var(--gs-color-brand-active);
+}
+
+:host([variant='secondary']) .gs-button {
+  background: var(--gs-color-brand-subtle);
+  border-color: var(--gs-color-brand-border);
+  color: var(--gs-color-brand);
+}
+:host([variant='secondary']) .gs-button:hover {
+  background: var(--gs-button-secondary-hover-bg);
+}
+:host([variant='secondary']) .gs-button:active {
+  background: var(--gs-color-brand-border);
+  color: var(--gs-color-brand-hover);
+}
+
+:host([variant='tertiary']) .gs-button {
+  background: transparent;
+  color: var(--gs-color-brand);
+}
+:host([variant='tertiary']) .gs-button:hover {
+  background: var(--gs-color-brand-subtle);
+}
+
+:host([variant='danger']) .gs-button {
+  background: var(--gs-color-danger);
+  color: var(--gs-prim-white);
+}
+:host([variant='danger']) .gs-button:hover {
+  background: var(--gs-color-danger-hover);
+}
+:host([variant='danger']) .gs-button:active {
+  background: var(--gs-color-danger-active);
+}
+
+:host([variant='danger-secondary']) .gs-button {
+  background: var(--gs-color-danger-subtle);
+  border-color: var(--gs-color-danger-border);
+  color: var(--gs-color-danger);
+}
+:host([variant='danger-secondary']) .gs-button:hover {
+  background: var(--gs-prim-red-50);
+}
+:host([variant='danger-secondary']) .gs-button:active {
+  background: var(--gs-color-danger-border);
+}
+
+:host([variant='neutral']) .gs-button {
+  background: var(--gs-color-surface-default);
+  border-color: var(--gs-color-border-default);
+  color: var(--gs-button-neutral-text);
+}
+:host([variant='neutral']) .gs-button:hover {
+  background: var(--gs-prim-grey-50);
+  color: var(--gs-color-text-secondary);
+}
+:host([variant='neutral']) .gs-button:active {
+  background: var(--gs-color-border-default);
+  border-color: var(--gs-color-border-strong);
+  color: var(--gs-color-text-secondary);
+}
+
+:host([variant='link']) .gs-button {
+  background: transparent;
+  height: auto;
+  padding-inline: 0;
+  color: var(--gs-color-brand);
+}
+:host([variant='link']) .gs-button:hover {
+  color: var(--gs-color-brand-hover);
+}
+:host([variant='link']) .gs-button:active {
+  color: var(--gs-color-brand-active);
+}
+
+/* ── Disabled / loading ────────────────────────────────────────────────────
+   Must win over every variant rule above, regardless of source order — the
+   earlier stencil-poc hit exactly this bug (variant background outranking a
+   lower-specificity disabled rule). Matching :host attribute-selector
+   specificity to the variant rules, applied last, is what actually fixes it. */
+
+:host([disabled]) .gs-button,
+:host([loading]) .gs-button {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ── Loading spinner ───────────────────────────────────────────────────── */
+
+.gs-button__spinner {
+  width: 14px;
+  height: 14px;
+  animation: gs-button-spin 0.7s linear infinite;
+}
+.gs-button__spinner circle {
+  stroke: currentColor;
+  stroke-dasharray: 28;
+  stroke-dashoffset: 10;
+}
+
+@keyframes gs-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gs-button__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+::slotted([slot='icon-left']),
+::slotted([slot='icon-right']) {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}

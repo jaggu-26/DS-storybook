@@ -1,0 +1,117 @@
+/**
+ * Primitive color tokens — ported verbatim from Pelagos's foundations/colors.css
+ * (geoserves-pelagos-design-system), with the mandatory --gs- prefix added.
+ * Raw values only, no semantics. Never reference these directly from a component —
+ * go through the semantic tier.
+ */
+
+:root {
+  /* Blue scale */
+  --gs-prim-blue-900: #001e4c;
+  --gs-prim-blue-800: #1f3a8a;
+  --gs-prim-blue-700: #1d40af;
+  --gs-prim-blue-600: #1c4ed8;
+  --gs-prim-blue-500: #2463eb;
+  --gs-prim-blue-400: #3b81f6;
+  --gs-prim-blue-300: #5fa5f9;
+  --gs-prim-blue-200: #92c5fd;
+  --gs-prim-blue-100: #bedbfe;
+  --gs-prim-blue-50: #dbeafe;
+  --gs-prim-blue-10: #eef6ff;
+  --gs-prim-marine: #1852fe; /* Brand primary */
+
+  /* Red scale */
+  --gs-prim-red-900: #450a0b;
+  --gs-prim-red-800: #7f1c1d;
+  --gs-prim-red-700: #981b1b;
+  --gs-prim-red-600: #b91c1b;
+  --gs-prim-red-500: #dc2625;
+  --gs-prim-red-400: #ef4444;
+  --gs-prim-red-300: #f77171;
+  --gs-prim-red-200: #fca5a5;
+  --gs-prim-red-100: #fecaca;
+  --gs-prim-red-50: #fde2e2;
+  --gs-prim-red-10: #fef1f2;
+
+  /* Yellow scale */
+  --gs-prim-yellow-900: #412007;
+  --gs-prim-yellow-800: #713e11;
+  --gs-prim-yellow-700: #844d0f;
+  --gs-prim-yellow-600: #a16207;
+  --gs-prim-yellow-500: #ca8a03;
+  --gs-prim-yellow-400: #eab305;
+  --gs-prim-yellow-300: #facc14;
+  --gs-prim-yellow-200: #fde046;
+  --gs-prim-yellow-100: #feef89;
+  --gs-prim-yellow-50: #fef9c3;
+  --gs-prim-yellow-10: #fefce8;
+
+  /* Orange scale */
+  --gs-prim-orange-900: #5c2a06;
+  --gs-prim-orange-800: #a34706;
+  --gs-prim-orange-700: #c25203;
+  --gs-prim-orange-600: #ce5b0a;
+  --gs-prim-orange-500: #e76a10;
+  --gs-prim-orange-400: #fb7d24;
+  --gs-prim-orange-300: #ff9348;
+  --gs-prim-orange-200: #ffa96b;
+  --gs-prim-orange-100: #ffb988;
+  --gs-prim-orange-50: #ffe0ca;
+  --gs-prim-orange-10: #fff3eb;
+
+  /* Green scale */
+  --gs-prim-green-900: #0a3b1c;
+  --gs-prim-green-800: #0e4f26;
+  --gs-prim-green-700: #147638;
+  --gs-prim-green-600: #1b9e4b;
+  --gs-prim-green-500: #22c55e;
+  --gs-prim-green-400: #4ed17e;
+  --gs-prim-green-300: #7adc9e;
+  --gs-prim-green-200: #a7e8bf;
+  --gs-prim-green-100: #bdeecf;
+  --gs-prim-green-50: #d3f3df;
+  --gs-prim-green-10: #e9f9ef;
+
+  /* Teal scale */
+  --gs-prim-teal-900: #01443c;
+  --gs-prim-teal-800: #006559;
+  --gs-prim-teal-700: #008475;
+  --gs-prim-teal-600: #00aa97;
+  --gs-prim-teal-500: #00dac1;
+  --gs-prim-teal-400: #00f0d4;
+  --gs-prim-teal-300: #42f8e3;
+  --gs-prim-teal-200: #7cf7e8;
+  --gs-prim-teal-100: #99fbef;
+  --gs-prim-teal-50: #b9fff7;
+  --gs-prim-teal-10: #e6fefb;
+
+  /* Purple scale */
+  --gs-prim-purple-900: #380731;
+  --gs-prim-purple-800: #4b0941;
+  --gs-prim-purple-700: #710e61;
+  --gs-prim-purple-600: #961282;
+  --gs-prim-purple-500: #bc17a2;
+  --gs-prim-purple-400: #c945b4;
+  --gs-prim-purple-300: #d773c7;
+  --gs-prim-purple-200: #e4a0d9;
+  --gs-prim-purple-100: #ebb7e2;
+  --gs-prim-purple-50: #f2ceec;
+  --gs-prim-purple-10: #f8e5f5;
+
+  /* Grey scale */
+  --gs-prim-grey-900: #030712;
+  --gs-prim-grey-800: #10172a;
+  --gs-prim-grey-700: #1e293b;
+  --gs-prim-grey-600: #334154;
+  --gs-prim-grey-500: #475569;
+  --gs-prim-grey-400: #64748b;
+  --gs-prim-grey-300: #94a3b8;
+  --gs-prim-grey-200: #cbd5e1;
+  --gs-prim-grey-100: #e2e8f0;
+  --gs-prim-grey-50: #f1f5f9;
+  --gs-prim-grey-10: #f7fafc;
+
+  /* Black / White */
+  --gs-prim-white: #ffffff;
+  --gs-prim-black: #000000;
+}

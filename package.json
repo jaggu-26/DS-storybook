@@ -1,0 +1,85 @@
+{
+  "name": "@geoservedmcc/design-system",
+  "version": "0.0.1",
+  "description": "GeoServe Design System — Stencil-based, framework-agnostic component library",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.js",
+  "types": "dist/types/index.d.ts",
+  "collection": "dist/collection/collection-manifest.json",
+  "collection:main": "dist/collection/index.js",
+  "unpkg": "dist/geoserve-design-system/geoserve-design-system.esm.js",
+  "files": [
+    "dist/",
+    "loader/"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/geoserve-design-system/geoserve-design-system.esm.js",
+      "require": "./dist/geoserve-design-system/geoserve-design-system.cjs.js"
+    },
+    "./dist-custom-elements": {
+      "types": "./dist/types/components.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./dist-custom-elements/*": "./dist/components/*",
+    "./tokens.css": "./dist/geoserve-design-system/tokens/index.css",
+    "./loader": {
+      "types": "./loader/index.d.ts",
+      "import": "./loader/index.js",
+      "require": "./loader/index.cjs.js"
+    }
+  },
+  "scripts": {
+    "dev": "stencil build --dev --watch",
+    "build": "stencil build",
+    "storybook": "npm run build && storybook dev -p 6006",
+    "test": "stencil-test",
+    "test.watch": "stencil-test --watch",
+    "test.unit": "stencil-test --project unit",
+    "test.spec": "stencil-test --project spec",
+    "test.e2e": "stencil-test --project browser",
+    "lint": "eslint src",
+    "lint.fix": "eslint src --fix",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,scss,json,md}\"",
+    "format.check": "prettier --check \"src/**/*.{ts,tsx,css,scss,json,md}\"",
+    "prepare": "husky",
+    "build-storybook": "npm run build && storybook build"
+  },
+  "devDependencies": {
+    "@stencil/core": "^4.27.1",
+    "@stencil/sass": "^3.2.3",
+    "@stencil/vitest": "^1.14.0",
+    "@typescript-eslint/eslint-plugin": "^8.15.0",
+    "@typescript-eslint/parser": "^8.15.0",
+    "@vitest/browser-playwright": "^4.0.0",
+    "eslint": "^9.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.10",
+    "playwright": "^1.52.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3",
+    "vitest": "^4.0.0",
+    "storybook": "^10.5.7",
+    "@storybook/web-components-vite": "^10.5.7",
+    "@storybook/addon-a11y": "^10.5.7",
+    "@storybook/addon-docs": "^10.5.7",
+    "lit": "latest",
+    "eslint-plugin-storybook": "^10.5.7"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix"
+    ],
+    "*.{ts,tsx,css,scss,json,md}": [
+      "prettier --write"
+    ]
+  }
+}

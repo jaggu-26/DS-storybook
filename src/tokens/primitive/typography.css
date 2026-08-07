@@ -1,0 +1,48 @@
+/**
+ * Primitive typography tokens — ported verbatim from Pelagos's
+ * foundations/typography.css (geoserves-pelagos-design-system), with the
+ * mandatory --gs- prefix added.
+ */
+
+:root {
+  /* Font families */
+  --gs-prim-font-primary:
+    'Gilroy', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --gs-prim-font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Font sizes */
+  --gs-prim-font-size-xs: 11px;
+  --gs-prim-font-size-sm: 12px;
+  --gs-prim-font-size-md: 14px;
+  --gs-prim-font-size-lg: 16px;
+  --gs-prim-font-size-xl: 20px;
+  --gs-prim-font-size-2xl: 24px;
+  --gs-prim-font-size-3xl: 32px;
+  --gs-prim-font-size-4xl: 34px; /* Heading 1 */
+  --gs-prim-font-size-5xl: 38px; /* Display 2 */
+  --gs-prim-font-size-6xl: 58px; /* Display 1 */
+
+  /* Font weights */
+  --gs-prim-font-weight-regular: 400;
+  --gs-prim-font-weight-medium: 500;
+  --gs-prim-font-weight-semibold: 600;
+  --gs-prim-font-weight-bold: 700;
+  --gs-prim-font-weight-extrabold: 800;
+
+  /* Line heights — ratios */
+  --gs-prim-line-height-tight: 1.25;
+  --gs-prim-line-height-normal: 1.5;
+  --gs-prim-line-height-relaxed: 1.65;
+
+  /* Line heights — fixed px */
+  --gs-prim-line-height-display-1: 52px;
+  --gs-prim-line-height-display-2: 40px;
+  --gs-prim-line-height-heading-1: 44px;
+
+  /* Letter spacing */
+  --gs-prim-letter-spacing-tight: -0.02em;
+  --gs-prim-letter-spacing-normal: 0em;
+  --gs-prim-letter-spacing-wide: 0.02em;
+  --gs-prim-letter-spacing-wider: 0.05em;
+  --gs-prim-letter-spacing-widest: 0.1em;
+}

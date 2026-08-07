@@ -1,0 +1,41 @@
+/**
+ * Primitive spacing, radius, and shadow tokens — ported verbatim from Pelagos's
+ * foundations/spacing.css (geoserves-pelagos-design-system), with the mandatory
+ * --gs- prefix added. Raw values only — never reference these directly from a
+ * component, go through the semantic tier.
+ */
+
+:root {
+  /* Spacing — 4px base grid */
+  --gs-prim-space-0: 0px;
+  --gs-prim-space-1: 4px;
+  --gs-prim-space-2: 8px;
+  --gs-prim-space-3: 12px;
+  --gs-prim-space-4: 16px;
+  --gs-prim-space-5: 20px;
+  --gs-prim-space-6: 24px;
+  --gs-prim-space-8: 32px;
+  --gs-prim-space-10: 40px;
+  --gs-prim-space-12: 48px;
+  --gs-prim-space-16: 64px;
+  --gs-prim-space-20: 80px;
+  --gs-prim-space-24: 96px;
+
+  /* Radius */
+  --gs-prim-radius-none: 0;
+  --gs-prim-radius-xs: 2px;
+  --gs-prim-radius-sm: 4px;
+  --gs-prim-radius-md: 8px;
+  --gs-prim-radius-lg: 12px;
+  --gs-prim-radius-xl: 16px;
+  --gs-prim-radius-2xl: 24px;
+  --gs-prim-radius-full: 9999px;
+
+  /* Elevation / shadow */
+  --gs-prim-shadow-none: none;
+  --gs-prim-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --gs-prim-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --gs-prim-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --gs-prim-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.14);
+  --gs-prim-shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.18);
+}

@@ -1,0 +1,35 @@
+/**
+ * Semantic spacing, radius, and shadow tokens — ported verbatim from Pelagos's
+ * foundations/spacing.css (geoserves-pelagos-design-system), with the mandatory
+ * --gs- prefix added.
+ */
+
+:root {
+  /* Spacing */
+  --gs-space-xs: var(--gs-prim-space-1); /*  4px */
+  --gs-space-sm: var(--gs-prim-space-2); /*  8px */
+  --gs-space-md: var(--gs-prim-space-4); /* 16px */
+  --gs-space-lg: var(--gs-prim-space-6); /* 24px */
+  --gs-space-xl: var(--gs-prim-space-8); /* 32px */
+  --gs-space-2xl: var(--gs-prim-space-10); /* 40px */
+  --gs-space-3xl: var(--gs-prim-space-12); /* 48px */
+
+  /* Radius */
+  --gs-radius-sm: var(--gs-prim-radius-sm); /*  4px */
+  --gs-radius-md: var(--gs-prim-radius-md); /*  8px */
+  --gs-radius-lg: var(--gs-prim-radius-lg); /* 12px */
+  --gs-radius-xl: var(--gs-prim-radius-xl); /* 16px */
+  --gs-radius-full: var(--gs-prim-radius-full); /* pill */
+
+  /* Elevation */
+  --gs-shadow-sm: var(--gs-prim-shadow-sm);
+  --gs-shadow-md: var(--gs-prim-shadow-md);
+  --gs-shadow-lg: var(--gs-prim-shadow-lg);
+
+  /* Component-mapped elevation */
+  --gs-shadow-card: var(--gs-prim-shadow-sm);
+  --gs-shadow-dropdown: var(--gs-prim-shadow-md);
+  --gs-shadow-modal: var(--gs-prim-shadow-lg);
+  --gs-shadow-toast: var(--gs-prim-shadow-md);
+  --gs-shadow-tooltip: var(--gs-prim-shadow-xs);
+}
