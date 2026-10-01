@@ -1,0 +1,131 @@
+/**
+ * gs-badge — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --badge-<role> → --prim-* → hex fallback
+ *
+ * The NEW badge's gradient uses --prim-blue-700 → --prim-blue-500 rather
+ * than the source spec's --prim-blue-600 → --prim-blue-400 — the lighter
+ * end of that gradient (blue-400) only gives ~3.7:1 contrast for white
+ * text, failing the spec's own "≥4.5:1" requirement. blue-700 → blue-500
+ * stays ≥4.5:1 across the whole gradient.
+ */
+
+:host {
+  --badge-count-size: 18px;
+  --badge-count-padding: 0 4px;
+  --badge-count-font-size: var(--gs-prim-font-size-sm, 12px);
+  --badge-count-font-weight: var(--gs-prim-font-weight-semibold, 600);
+  --badge-count-radius: var(--gs-radius-full, 999px);
+
+  --badge-neutral-bg: var(--gs-prim-grey-100, #e2e8f0);
+  --badge-neutral-color: var(--gs-prim-grey-500, #475569);
+  --badge-alert-bg: var(--gs-prim-red-500, #dc2625);
+  --badge-alert-color: var(--gs-prim-white, #ffffff);
+  --badge-alert-border: 2px solid var(--gs-color-surface-default, #ffffff);
+  --badge-success-bg: var(--gs-prim-green-500, #22c55e);
+  --badge-warning-bg: var(--gs-prim-yellow-400, #eab305);
+
+  --badge-dot-size: 12px;
+  --badge-dot-border: 2px solid var(--gs-color-surface-default, #ffffff);
+
+  --badge-new-gradient-from: var(--gs-prim-blue-700, #1d40af);
+  --badge-new-gradient-to: var(--gs-prim-blue-500, #2463eb);
+  --badge-new-color: var(--gs-prim-white, #ffffff);
+  --badge-new-radius: var(--gs-radius-sm, 4px);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--gs-prim-font-primary);
+  pointer-events: none;
+}
+
+/* ── Count ─────────────────────────────────────────────────────────────────── */
+.gs-badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--badge-count-size);
+  height: var(--badge-count-size);
+  padding: var(--badge-count-padding);
+  border-radius: var(--badge-count-radius);
+  font-size: var(--badge-count-font-size);
+  font-weight: var(--badge-count-font-weight);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+:host([type='Count-Neutral']) .gs-badge-count {
+  background: var(--badge-neutral-bg);
+  color: var(--badge-neutral-color);
+}
+
+:host([type='Count-Alert']) .gs-badge-count {
+  background: var(--badge-alert-bg);
+  color: var(--badge-alert-color);
+  border: var(--badge-alert-border);
+}
+
+.gs-badge-count.is-loading {
+  background: var(--gs-prim-grey-50, #f1f5f9);
+}
+
+:host([animated]) .gs-badge-count {
+  animation: gs-badge-in 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([animated]) .gs-badge-count {
+    animation: none;
+  }
+}
+
+@keyframes gs-badge-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ── Dot ───────────────────────────────────────────────────────────────────── */
+.gs-badge-dot {
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--badge-dot-size);
+  height: var(--badge-dot-size);
+  border-radius: 50%;
+  border: var(--badge-dot-border);
+}
+
+:host([type='Dot-Alert']) .gs-badge-dot {
+  background: var(--badge-alert-bg);
+}
+
+:host([type='Dot-Success']) .gs-badge-dot {
+  background: var(--badge-success-bg);
+}
+
+:host([type='Dot-Warning']) .gs-badge-dot {
+  background: var(--badge-warning-bg);
+}
+
+/* ── New ───────────────────────────────────────────────────────────────────── */
+.gs-badge-new {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: var(--badge-new-radius);
+  background: linear-gradient(90deg, var(--badge-new-gradient-from), var(--badge-new-gradient-to));
+  color: var(--badge-new-color);
+  font-size: var(--gs-prim-font-size-sm, 12px);
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+  line-height: var(--gs-prim-space-4, 16px);
+  white-space: nowrap;
+}

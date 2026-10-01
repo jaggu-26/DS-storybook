@@ -1,0 +1,149 @@
+/**
+ * gs-modal — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --gm-<role> → --gs-color-* / --gs-prim-* → hex fallback
+ */
+
+:host {
+  display: contents;
+  font-family: var(--gs-prim-font-primary);
+}
+
+.gs-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gs-prim-space-4, 16px);
+  background: rgba(3, 7, 18, 0.5);
+  backdrop-filter: blur(2px);
+  animation: gs-modal-fade 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-modal-overlay,
+  .gs-modal {
+    animation: none;
+  }
+}
+
+.gs-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100vh - 64px);
+  background: var(--gs-color-surface-default, #ffffff);
+  border-radius: var(--gs-radius-xl, 16px);
+  box-shadow: var(--gs-shadow-modal, 0 20px 48px rgba(0, 0, 0, 0.18));
+  outline: none;
+  animation: gs-modal-up 200ms ease;
+}
+
+:host([size='sm']) .gs-modal {
+  max-width: 400px;
+}
+:host([size='md']) .gs-modal {
+  max-width: 560px;
+}
+:host([size='lg']) .gs-modal {
+  max-width: 720px;
+}
+:host([size='xl']) .gs-modal {
+  max-width: 960px;
+}
+:host([size='full']) .gs-modal {
+  max-width: calc(100vw - 64px);
+  max-height: calc(100vh - 64px);
+}
+
+.gs-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gs-prim-space-3, 12px);
+  padding: var(--gs-prim-space-5, 20px) var(--gs-prim-space-6, 24px);
+  border-bottom: 1px solid var(--gs-color-border-default, #e2e8f0);
+  flex-shrink: 0;
+}
+
+.gs-modal-title {
+  margin: 0;
+  font-size: var(--gs-prim-font-size-lg, 16px);
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+  color: var(--gs-color-text-default, #0e1a33);
+}
+
+.gs-modal-close {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  padding: 4px;
+  border-radius: var(--gs-radius-sm, 4px);
+  color: var(--gs-color-text-secondary, #475569);
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.gs-modal-close:hover {
+  background: var(--gs-color-surface-subtle, #f1f5f9);
+  color: var(--gs-color-text-default, #0e1a33);
+}
+
+.gs-modal-close:focus-visible {
+  outline: 2px solid var(--gs-color-brand, #1852fe);
+  outline-offset: 2px;
+}
+
+.gs-modal-body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--gs-prim-space-6, 24px);
+  overflow-y: auto;
+  color: var(--gs-color-text-default, #0e1a33);
+  font-size: var(--gs-prim-font-size-md, 14px);
+  line-height: var(--gs-prim-line-height-normal, 1.5);
+}
+
+.gs-modal-footer {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: var(--gs-prim-space-3, 12px);
+  padding: var(--gs-prim-space-4, 16px) var(--gs-prim-space-6, 24px);
+  background: var(--gs-color-surface-subtle, #f1f5f9);
+  border-top: 1px solid var(--gs-color-border-default, #e2e8f0);
+  border-radius: 0 0 var(--gs-radius-xl, 16px) var(--gs-radius-xl, 16px);
+}
+
+:host(:not(:has([slot='footer']))) .gs-modal-footer {
+  display: none;
+}
+
+@keyframes gs-modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gs-modal-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

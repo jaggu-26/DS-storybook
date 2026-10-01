@@ -41,6 +41,19 @@ real consuming component needs them (see docs/creating-components.md).
 | `"button"` |             |
 
 
+## Dependencies
+
+### Used by
+
+ - [gs-confirm-modal](../gs-confirm-modal)
+
+### Graph
+```mermaid
+graph TD;
+  gs-confirm-modal --> gs-button
+  style gs-button fill:#f9f,stroke:#333,stroke-width:4px
+```
+
 ----------------------------------------------
 
 *Built with [StencilJS](https://stenciljs.com/)*

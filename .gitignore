@@ -14,3 +14,7 @@ coverage/
 src/components.d.ts
 
 *storybook.log
+
+# Vitest browser-mode failure screenshots
+.vitest-attachments/
+**/__screenshots__/

@@ -1,0 +1,124 @@
+/**
+ * gs-chip-info — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --ci-<role> → --prim-* → hex fallback
+ *
+ * Filled variant intentionally matches the design spec's literal colours
+ * pixel-for-pixel (per explicit request), including its size-specific blue
+ * override (small: blue-500, large: blue-400). This means several filled
+ * combinations do NOT clear the 4.5:1 AA floor for white text — measured:
+ * blue-400 ~3.7:1, red-400 ~3.8:1, yellow-400 ~1.9:1 (worst), teal-600
+ * ~2.9:1, green-600 ~3.5:1. Grey-400 (~5.9:1) and blue-500 (~5.2:1) are the
+ * only two that pass. This is a known, accepted deviation from WCAG AA for
+ * exact parity with the source design system — see PR/chat history before
+ * "fixing" these numbers again.
+ */
+
+:host {
+  --ci-radius: var(--gs-radius-sm, 4px);
+  --ci-font: var(--gs-prim-font-primary);
+  --ci-font-size: var(--gs-prim-font-size-sm, 12px);
+  --ci-font-weight: var(--gs-prim-font-weight-medium, 500);
+  --ci-line-height: var(--gs-prim-space-4, 16px);
+  --ci-padding-sm: 4px var(--gs-prim-space-2, 8px);
+  --ci-padding-lg: var(--gs-prim-space-2, 8px);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: var(--ci-radius);
+  border: 0.5px solid transparent;
+  padding: var(--ci-padding-sm);
+  font-family: var(--ci-font);
+  font-size: var(--ci-font-size);
+  font-weight: var(--ci-font-weight);
+  line-height: var(--ci-line-height);
+  white-space: nowrap;
+}
+
+:host([size='lg']) {
+  padding: var(--ci-padding-lg);
+}
+
+/* ── Colour tokens ─────────────────────────────────────────────────────────── */
+:host([color='grey']) {
+  --ci-filled-bg: var(--gs-prim-grey-400, #64748b);
+  --ci-filled-text: var(--gs-prim-white, #ffffff);
+  /* Spec splits outlined grey: a light border with medium-grey text,
+     rather than one shade for both (as every other colour does). */
+  --ci-outlined-border: var(--gs-prim-grey-100, #e2e8f0);
+  --ci-outlined-color: var(--gs-prim-grey-500, #475569);
+  --ci-light-bg: var(--gs-prim-grey-100, #e2e8f0);
+  --ci-light-text: var(--gs-prim-grey-700, #1e293b);
+}
+
+:host([color='blue']) {
+  --ci-filled-bg: var(--gs-prim-blue-500, #2463eb);
+  --ci-filled-text: var(--gs-prim-white, #ffffff);
+  --ci-outlined-color: var(--gs-prim-blue-500, #2463eb);
+  --ci-light-bg: var(--gs-prim-blue-50, #dbeafe);
+  --ci-light-text: var(--gs-prim-blue-700, #1d40af);
+}
+
+/* Spec quirk: large filled blue chips use a lighter shade (blue-400) than
+   small ones (blue-500) — outlined/light stay the same across both sizes. */
+:host([color='blue'][size='lg']) {
+  --ci-filled-bg: var(--gs-prim-blue-400, #3b81f6);
+}
+
+:host([color='red']) {
+  --ci-filled-bg: var(--gs-prim-red-400, #ef4444);
+  --ci-filled-text: var(--gs-prim-white, #ffffff);
+  --ci-outlined-color: var(--gs-prim-red-400, #ef4444);
+  --ci-light-bg: var(--gs-prim-red-100, #fecaca);
+  --ci-light-text: var(--gs-prim-red-700, #981b1b);
+}
+
+:host([color='yellow']) {
+  --ci-filled-bg: var(--gs-prim-yellow-400, #eab305);
+  --ci-filled-text: var(--gs-prim-white, #ffffff);
+  --ci-outlined-color: var(--gs-prim-yellow-500, #ca8a03);
+  --ci-outlined-text: var(--gs-prim-yellow-900, #412007);
+  --ci-light-bg: var(--gs-prim-yellow-100, #feef89);
+  --ci-light-text: var(--gs-prim-yellow-800, #713e11);
+}
+
+:host([color='teal']) {
+  --ci-filled-bg: var(--gs-prim-teal-600, #00aa97);
+  --ci-filled-text: var(--gs-prim-white, #ffffff);
+  --ci-outlined-color: var(--gs-prim-teal-600, #00aa97);
+  --ci-light-bg: var(--gs-prim-teal-100, #99fbef);
+  --ci-light-text: var(--gs-prim-teal-900, #01443c);
+}
+
+:host([color='green']) {
+  --ci-filled-bg: var(--gs-prim-green-600, #1b9e4b);
+  --ci-filled-text: var(--gs-prim-white, #ffffff);
+  --ci-outlined-color: var(--gs-prim-green-600, #1b9e4b);
+  --ci-light-bg: var(--gs-prim-green-100, #bdeecf);
+  --ci-light-text: var(--gs-prim-green-800, #0e4f26);
+}
+
+/* ── Variants ──────────────────────────────────────────────────────────────── */
+:host([variant='filled']) {
+  background: var(--ci-filled-bg);
+  color: var(--ci-filled-text);
+}
+
+:host([variant='outlined']) {
+  background: var(--gs-color-surface-default, #ffffff);
+  border-color: var(--ci-outlined-border, var(--ci-outlined-color));
+  color: var(--ci-outlined-text, var(--ci-outlined-color));
+}
+
+:host([variant='light']) {
+  background: var(--ci-light-bg);
+  color: var(--ci-light-text);
+}
+
+.gs-ci-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

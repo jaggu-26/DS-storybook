@@ -1,0 +1,161 @@
+/**
+ * gs-banner — Shadow DOM styles
+ *
+ * Token chain format: --banner-<role> → --color-* / --prim-* → hex fallback
+ */
+
+:host {
+  display: block;
+  overflow: hidden;
+  max-height: 400px;
+  opacity: 1;
+  transition:
+    max-height 300ms ease,
+    opacity 300ms ease;
+}
+
+:host(.is-dismissing) {
+  max-height: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}
+
+.gs-banner-box {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  gap: var(--gs-prim-space-4, 16px);
+  padding: var(--gs-prim-space-8, 32px) var(--gs-prim-space-4, 16px);
+  background: var(--gs-color-surface-default, #ffffff);
+  border: 1px solid var(--gs-color-border-default, #e2e8f0);
+  border-radius: var(--gs-radius-md, 8px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  font-family: var(--gs-prim-font-primary);
+}
+
+/* --banner-icon-bg → --prim-blue-10 → #eef6ff */
+.gs-banner-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--gs-prim-blue-10, #eef6ff);
+}
+
+:host(:not(:has([slot='icon']))) .gs-banner-icon {
+  display: none;
+}
+
+::slotted([slot='icon']) {
+  width: 24px;
+  height: 24px;
+  color: var(--gs-color-brand, #1852fe);
+}
+
+.gs-banner-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gs-prim-space-3, 12px);
+}
+
+/* --banner-title-color → --prim-blue-700 → #1d40af */
+.gs-banner-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+  line-height: var(--gs-prim-space-6, 24px);
+  color: var(--gs-prim-blue-700, #1d40af);
+}
+
+/* --banner-desc-color → --prim-grey-500 → #475569 */
+.gs-banner-desc {
+  margin: 0;
+  font-size: var(--gs-prim-font-size-md, 14px);
+  font-weight: var(--gs-prim-font-weight-regular, 400);
+  line-height: var(--gs-prim-space-5, 20px);
+  color: var(--gs-prim-grey-500, #475569);
+}
+
+.gs-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-prim-space-1, 4px);
+  flex-shrink: 0;
+}
+
+.gs-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--gs-prim-space-12, 48px);
+  padding: var(--gs-prim-space-3, 12px) var(--gs-prim-space-6, 24px);
+  border-radius: var(--gs-radius-sm, 4px);
+  border: none;
+  font-family: var(--gs-prim-font-primary);
+  font-size: var(--gs-prim-font-size-md, 14px);
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+  line-height: var(--gs-prim-space-5, 20px);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+/* --banner-btn-primary-bg → --color-brand → --prim-marine → #1852fe */
+.gs-banner-btn--primary {
+  background: var(--gs-color-brand, #1852fe);
+  color: var(--gs-prim-white, #ffffff);
+}
+
+.gs-banner-btn--primary:hover {
+  background: var(--gs-color-brand-hover, #1242d4);
+}
+
+.gs-banner-btn--primary:active {
+  background: var(--gs-color-brand-active, #0d3299);
+}
+
+/* --banner-btn-secondary-bg → --prim-blue-10 → #eef6ff */
+.gs-banner-btn--secondary {
+  background: var(--gs-prim-blue-10, #eef6ff);
+  border: 1px solid var(--gs-color-brand, #1852fe);
+  color: var(--gs-color-brand, #1852fe);
+}
+
+.gs-banner-btn--secondary:hover {
+  background: var(--gs-prim-blue-50, #dbeafe);
+}
+
+.gs-banner-close {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--gs-color-text-secondary, #334154);
+  opacity: 0.6;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity 120ms ease;
+}
+
+.gs-banner-close:hover {
+  opacity: 1;
+}
+
+.gs-banner-close:focus-visible {
+  outline: 2px solid var(--gs-color-brand, #1852fe);
+  outline-offset: 2px;
+}

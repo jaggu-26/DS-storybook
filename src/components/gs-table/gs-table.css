@@ -1,0 +1,229 @@
+/**
+ * gs-table — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --table-<role> → --gs-color-* / --gs-prim-* → hex fallback
+ */
+
+:host {
+  display: block;
+  font-family: var(--gs-prim-font-primary);
+
+  --table-header-bg: var(--gs-prim-grey-50, #f1f5f9);
+  --table-header-color: var(--gs-color-text-secondary, #64748b);
+  --table-header-hover-bg: var(--gs-prim-grey-100, #e2e8f0);
+  --table-border: var(--gs-color-border-strong, #e2e8f0);
+  --table-row-divider: var(--gs-prim-grey-100, #f3f4f6);
+  --table-row-hover: var(--gs-prim-blue-10, #eef6ff);
+  --table-row-selected: var(--gs-prim-blue-50, #dbeafe);
+  --table-text: var(--gs-color-text-default, #0f1b35);
+  --table-text-dim: var(--gs-color-text-secondary, #475569);
+  --table-radius: var(--gs-radius-lg, 12px);
+  --table-cell-px: var(--gs-prim-space-4, 16px);
+  --table-head-h: 44px;
+  --table-row-h: 44px;
+  --table-sort-active: var(--gs-color-brand, #1852fe);
+  --table-sort-inactive: var(--gs-prim-grey-300, #94a3b8);
+}
+
+.gs-table-wrap {
+  background: var(--gs-color-surface-default, #fff);
+  border: 1px solid var(--table-border);
+  border-radius: var(--table-radius);
+  overflow: auto;
+  box-shadow: var(--gs-prim-shadow-xs, 0 1px 4px rgba(0, 0, 0, 0.05));
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+}
+
+.gs-table-wrap:focus-visible {
+  box-shadow: 0 0 0 2px var(--table-sort-active, #1852fe);
+}
+
+table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+/* ── Header ───────────────────────────────────────────────────────── */
+thead tr {
+  background: var(--table-header-bg);
+}
+
+.gs-table-th,
+.gs-table-th-cb {
+  height: var(--table-head-h);
+  font-size: var(--gs-prim-font-size-md, 14px);
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+  color: var(--table-header-color);
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--gs-prim-grey-200, #cbd5e1);
+  user-select: none;
+  vertical-align: middle;
+  position: sticky;
+  top: 0;
+  background: var(--table-header-bg);
+  z-index: 1;
+}
+
+.gs-table-th-cb {
+  width: 44px;
+  text-align: center;
+  padding: 0;
+}
+
+.gs-table-th-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-space-xs, 4px);
+  padding: 0 var(--table-cell-px);
+  overflow: hidden;
+}
+
+.gs-table-th-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-table-th--sortable {
+  cursor: pointer;
+}
+
+.gs-table-th--sortable:hover,
+.gs-table-th--sortable.is-active {
+  background: var(--table-header-hover-bg);
+}
+
+.gs-table-sort-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.gs-table-sort-icon svg {
+  width: 8px;
+  height: 5px;
+  stroke: var(--table-sort-inactive);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.12s;
+}
+
+.gs-table-sort-icon svg.is-active {
+  stroke: var(--table-sort-active);
+}
+
+/* ── Body ─────────────────────────────────────────────────────────── */
+.gs-table-row {
+  border-bottom: 1px solid var(--table-row-divider);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.gs-table-row:last-child {
+  border-bottom: none;
+}
+
+.gs-table-row:hover {
+  background: var(--table-row-hover);
+}
+
+.gs-table-row.is-selected {
+  background: var(--table-row-selected);
+}
+
+.gs-table-td,
+.gs-table-td-cb {
+  padding: 0 var(--table-cell-px);
+  height: var(--table-row-h);
+  font-size: var(--gs-prim-font-size-sm, 13px);
+  color: var(--table-text);
+  vertical-align: middle;
+}
+
+.gs-table-td-cb {
+  width: 44px;
+  text-align: center;
+  padding: 0;
+}
+
+.gs-table-td--truncate {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-table-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gs-color-brand, #1852fe);
+  cursor: pointer;
+}
+
+/* ── Skeleton loading ─────────────────────────────────────────────── */
+.gs-table-skeleton-row td {
+  height: var(--table-row-h);
+  padding: 0 var(--table-cell-px);
+  vertical-align: middle;
+}
+
+.gs-table-skeleton-row:hover {
+  background: transparent;
+  cursor: default;
+}
+
+.gs-table-skeleton-cell {
+  height: 12px;
+  border-radius: var(--gs-radius-sm, 4px);
+  background: linear-gradient(
+    90deg,
+    var(--gs-prim-grey-50, #f1f5f9) 25%,
+    var(--gs-prim-grey-100, #e2e8f0) 50%,
+    var(--gs-prim-grey-50, #f1f5f9) 75%
+  );
+  background-size: 400% 100%;
+  animation: gs-table-shimmer 1.5s ease infinite;
+}
+
+@keyframes gs-table-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* ── Empty state ──────────────────────────────────────────────────── */
+.gs-table-empty-row:hover {
+  background: transparent;
+  cursor: default;
+}
+
+.gs-table-empty-cell {
+  height: 120px;
+  text-align: center;
+  font-size: var(--gs-prim-font-size-sm, 13px);
+  color: var(--table-text-dim);
+}
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+.gs-table-footer {
+  /* Source spec uses --color-text-placeholder / #9CA3AF here, which only
+     reaches ~2.9:1 against this background — well short of the 4.5:1 AA
+     floor for 12px text. --gs-color-text-secondary (~9.5:1) keeps the same
+     muted-caption intent while passing contrast. */
+  padding: var(--gs-space-sm, 10px) var(--table-cell-px);
+  font-size: var(--gs-prim-font-size-xs, 12px);
+  color: var(--gs-color-text-secondary, #334154);
+  border-top: 1px solid var(--table-row-divider);
+  background: var(--gs-prim-grey-50, #fafafa);
+}

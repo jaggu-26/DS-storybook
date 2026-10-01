@@ -1,0 +1,6 @@
+:host {
+  display: block;
+  height: 1px;
+  background: var(--gs-color-border-default, #e2e8f0);
+  margin: var(--gs-prim-space-1, 4px) var(--gs-prim-space-3, 12px);
+}

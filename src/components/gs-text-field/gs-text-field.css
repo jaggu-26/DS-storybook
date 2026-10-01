@@ -1,0 +1,276 @@
+/**
+ * gs-text-field — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --tf-<role> → --color-* / --prim-* → hex fallback
+ *
+ * CSS custom properties inherit through the Shadow DOM boundary.
+ * Consumers override on :root — changes cascade automatically.
+ */
+
+:host {
+  /* Structure & sizing */
+  --tf-radius: var(--gs-radius-sm, 4px);
+  --tf-font-size: var(--gs-prim-font-size-md, 14px);
+  --tf-label-size: var(--gs-prim-font-size-sm, 12px);
+  --tf-label-weight: var(--gs-prim-font-weight-semibold, 600);
+  --tf-height-lg: var(--gs-prim-space-10, 40px);
+  --tf-height-sm: var(--gs-prim-space-8, 32px);
+  --tf-padding-x: var(--gs-prim-space-3, 12px);
+
+  /* Borders */
+  --tf-border-default: var(--gs-prim-grey-200, #cbd5e1);
+  --tf-border-hover: var(--gs-prim-grey-300, #94a3b8);
+  --tf-border-filled: var(--gs-prim-grey-300, #94a3b8);
+  --tf-border-focus: var(--gs-prim-blue-500, #2463eb);
+  --tf-border-error: var(--gs-color-danger, #dc2625);
+  --tf-border-success: var(--gs-prim-green-600, #1b9e4b);
+  --tf-border-width: 1px;
+  --tf-border-width-active: 1.5px;
+
+  /* Backgrounds */
+  --tf-bg: var(--gs-color-surface-default, #ffffff);
+  --tf-bg-disabled: var(--gs-prim-grey-50, #f1f5f9);
+  --tf-addon-bg: var(--gs-prim-grey-50, #f1f5f9);
+
+  /* Text */
+  --tf-text-value: var(--gs-prim-grey-800, #10172a);
+  --tf-text-placeholder: var(--gs-prim-grey-400, #64748b);
+  --tf-text-disabled: var(--gs-prim-grey-300, #94a3b8);
+  --tf-label-color: var(--gs-prim-grey-600, #334154);
+  --tf-help-color: var(--gs-prim-grey-500, #475569);
+  --tf-help-error: var(--gs-color-danger-hover, #b91c1b);
+  --tf-help-success: var(--gs-prim-green-700, #147638);
+  --tf-icon-color: var(--gs-prim-grey-500, #475569);
+
+  /* Focus rings */
+  --tf-focus-ring: 0 0 0 3px rgba(36, 99, 235, 0.18);
+  --tf-focus-ring-error: 0 0 0 3px rgba(220, 38, 37, 0.15);
+  --tf-focus-ring-success: 0 0 0 3px rgba(27, 158, 75, 0.15);
+
+  display: block;
+}
+
+/* ── Wrapper & label ───────────────────────────────────────────────────────── */
+.gs-tf-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--gs-prim-font-primary);
+}
+
+.gs-tf-label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-prim-space-1, 4px);
+  margin-bottom: 2px;
+}
+
+.gs-tf-label {
+  font-size: var(--tf-label-size);
+  font-weight: var(--tf-label-weight);
+  color: var(--tf-label-color);
+  line-height: var(--gs-prim-line-height-tight, 1.25);
+}
+
+/* --tf-border-error → --color-danger → --prim-red-500 → #dc2625 */
+.gs-tf-required {
+  color: var(--tf-border-error);
+}
+
+/* ── Box ───────────────────────────────────────────────────────────────────── */
+.gs-tf-box {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: var(--tf-height-lg);
+  border: var(--tf-border-width) solid var(--tf-border-default);
+  border-radius: var(--tf-radius);
+  background: var(--tf-bg);
+  padding: 0 var(--tf-padding-x);
+  cursor: text;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+:host([size='sm']) .gs-tf-box {
+  height: var(--tf-height-sm);
+}
+
+.gs-tf-box.is-textarea {
+  height: auto;
+  min-height: var(--tf-height-lg);
+  align-items: flex-start;
+  padding-block: 10px;
+}
+
+/* --tf-border-hover → --prim-grey-300 → #94a3b8 */
+.gs-tf-box:hover:not(:focus-within) {
+  border-color: var(--tf-border-hover);
+}
+
+/* --tf-border-filled → --prim-grey-300 → #94a3b8 (has value) */
+.gs-tf-box.is-filled:not(:focus-within) {
+  border-color: var(--tf-border-filled);
+}
+
+/* --tf-border-focus → --prim-blue-500 → #2463eb */
+.gs-tf-box:focus-within {
+  border-color: var(--tf-border-focus);
+  border-width: var(--tf-border-width-active);
+  box-shadow: var(--tf-focus-ring);
+}
+
+/* --tf-border-error → --color-danger → --prim-red-500 → #dc2625 */
+:host([status='error']) .gs-tf-box {
+  border-color: var(--tf-border-error);
+  border-width: var(--tf-border-width-active);
+  box-shadow: var(--tf-focus-ring-error);
+}
+:host([status='error']) .gs-tf-box:focus-within {
+  box-shadow: var(--tf-focus-ring-error);
+}
+
+/* --tf-border-success → --prim-green-600 → #1b9e4b */
+:host([status='success']) .gs-tf-box {
+  border-color: var(--tf-border-success);
+  border-width: var(--tf-border-width-active);
+  box-shadow: var(--tf-focus-ring-success);
+}
+:host([status='success']) .gs-tf-box:focus-within {
+  box-shadow: var(--tf-focus-ring-success);
+}
+
+/* --tf-bg-disabled → --prim-grey-50 → #f1f5f9 */
+:host([disabled]) .gs-tf-box {
+  background: var(--tf-bg-disabled);
+  border-color: transparent;
+  pointer-events: none;
+}
+
+/* ── Input / textarea ──────────────────────────────────────────────────────── */
+.gs-tf-input,
+.gs-tf-textarea {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--tf-font-size);
+  color: var(--tf-text-value);
+  padding: 0;
+}
+
+.gs-tf-textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.6;
+}
+
+.gs-tf-input::placeholder,
+.gs-tf-textarea::placeholder {
+  color: var(--tf-text-placeholder);
+  opacity: 1;
+}
+
+/* --tf-text-disabled → --prim-grey-300 → #94a3b8 */
+:host([disabled]) .gs-tf-input,
+:host([disabled]) .gs-tf-textarea {
+  color: var(--tf-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ── Icon slots ────────────────────────────────────────────────────────────── */
+/* --tf-icon-color → --prim-grey-500 → #475569 (7.6:1 on white — WCAG AA; the
+   original spec's --prim-grey-300 fails AA for the plain-text affixes this
+   slot also carries, e.g. "$" / "USD") */
+::slotted([slot='prefix']),
+::slotted([slot='suffix']) {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--tf-icon-color);
+}
+
+/* Icons get a fixed 16×16 box; text affixes (e.g. "$" / "USD") size to content. */
+::slotted(svg[slot='prefix']),
+::slotted(svg[slot='suffix']) {
+  width: 16px;
+  height: 16px;
+}
+
+:host([disabled]) ::slotted([slot='prefix']),
+:host([disabled]) ::slotted([slot='suffix']) {
+  opacity: 0.45;
+}
+
+::slotted([slot='prefix']) {
+  margin-inline-end: var(--gs-prim-space-2, 8px);
+}
+
+::slotted([slot='suffix']) {
+  margin-inline-start: var(--gs-prim-space-2, 8px);
+}
+
+/* ── Addons ────────────────────────────────────────────────────────────────── */
+.gs-tf-addon-wrap {
+  display: flex;
+  align-items: stretch;
+}
+
+.gs-tf-addon-wrap .gs-tf-box {
+  flex: 1;
+}
+
+/* Addon text uses --tf-help-color rather than --tf-text-placeholder — the
+   latter is only contrast-safe as ::placeholder (not checked by WCAG 1.4.3),
+   but this is real rendered text (e.g. "https://") that must meet 4.5:1. */
+.gs-tf-addon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--tf-height-lg);
+  padding: 0 var(--tf-padding-x);
+  background: var(--tf-addon-bg);
+  border: var(--tf-border-width) solid var(--tf-border-default);
+  color: var(--tf-help-color);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+:host([size='sm']) .gs-tf-addon {
+  height: var(--tf-height-sm);
+}
+
+.gs-tf-addon-before {
+  border-right: none;
+  border-radius: var(--tf-radius) 0 0 var(--tf-radius);
+}
+
+.gs-tf-addon-after {
+  border-left: none;
+  border-radius: 0 var(--tf-radius) var(--tf-radius) 0;
+}
+
+/* ── Help text ─────────────────────────────────────────────────────────────── */
+/* --tf-help-color → --prim-grey-500 → #475569 */
+.gs-tf-help {
+  margin: 0;
+  font-size: var(--gs-prim-font-size-sm, 12px);
+  color: var(--tf-help-color);
+  line-height: var(--gs-prim-line-height-normal, 1.5);
+}
+
+/* --tf-help-error → --color-danger-hover → --prim-red-700 → #b91c1b */
+.gs-tf-help.is-error {
+  color: var(--tf-help-error);
+}
+
+/* --tf-help-success → --prim-green-700 → #147638 */
+.gs-tf-help.is-success {
+  color: var(--tf-help-success);
+}

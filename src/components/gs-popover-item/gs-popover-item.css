@@ -1,0 +1,97 @@
+/**
+ * gs-popover-item — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --gpi-<role> → --gs-color-* / --gs-prim-* → hex fallback
+ */
+
+:host {
+  --gpi-color: var(--gs-color-text-default, #0e1a33);
+  --gpi-danger-color: var(--gs-color-danger, #dc2625);
+  --gpi-hover-bg: var(--gs-prim-grey-50, #f1f5f9);
+  --gpi-active-bg: var(--gs-prim-grey-100, #e2e8f0);
+  --gpi-danger-hover-bg: var(--gs-color-danger-subtle, #fef1f2);
+  --gpi-danger-active-bg: var(--gs-prim-red-50, #fde2e2);
+
+  display: block;
+}
+
+.gs-pop-item {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--gs-prim-space-3, 12px);
+  padding: var(--gs-prim-space-2, 8px) var(--gs-prim-space-3, 12px);
+  min-height: 40px;
+  width: 100%;
+  border-radius: var(--gs-radius-sm, 4px);
+  cursor: pointer;
+  font-family: var(--gs-prim-font-primary);
+  font-size: var(--gs-prim-font-size-md, 14px);
+  font-weight: var(--gs-prim-font-weight-medium, 500);
+  line-height: 20px;
+  color: var(--gpi-color);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 120ms ease;
+}
+
+.gs-pop-item:hover {
+  background: var(--gpi-hover-bg);
+}
+
+.gs-pop-item:active {
+  background: var(--gpi-active-bg);
+}
+
+.gs-pop-item:focus-visible {
+  outline: 2px solid var(--gs-color-brand, #1852fe);
+  outline-offset: -2px;
+}
+
+:host([danger]) .gs-pop-item {
+  color: var(--gpi-danger-color);
+}
+
+:host([danger]) .gs-pop-item:hover {
+  background: var(--gpi-danger-hover-bg);
+}
+
+:host([danger]) .gs-pop-item:active {
+  background: var(--gpi-danger-active-bg);
+}
+
+:host([disabled]) .gs-pop-item {
+  color: var(--gs-color-text-disabled, #94a3b8);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.gs-pop-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--gs-color-text-secondary, #475569);
+}
+
+:host([danger]) .gs-pop-item-icon {
+  color: var(--gpi-danger-color);
+}
+
+:host(:not(:has([slot='icon']))) .gs-pop-item-icon {
+  display: none;
+}
+
+::slotted([slot='icon']) {
+  width: 100%;
+  height: 100%;
+}
+
+.gs-pop-item-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

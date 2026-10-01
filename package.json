@@ -39,7 +39,7 @@
   "scripts": {
     "dev": "stencil build --dev --watch",
     "build": "stencil build",
-    "storybook": "npm run build && storybook dev -p 6006",
+    "storybook": "npm run build && storybook dev -p 6008",
     "test": "stencil-test",
     "test.watch": "stencil-test --watch",
     "test.unit": "stencil-test --project unit",

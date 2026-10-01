@@ -1,0 +1,16 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gs-prim-space-3, 12px);
+  padding: var(--gs-prim-space-2, 8px) var(--gs-prim-space-3, 12px);
+  min-height: 40px;
+  font-family: var(--gs-prim-font-primary);
+}
+
+.gs-pop-toggle-label {
+  font-size: var(--gs-prim-font-size-md, 14px);
+  font-weight: var(--gs-prim-font-weight-medium, 500);
+  line-height: 20px;
+  color: var(--gs-color-text-secondary, #475569);
+}

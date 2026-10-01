@@ -107,7 +107,10 @@
 :host([variant='danger-secondary']) .gs-button {
   background: var(--gs-color-danger-subtle);
   border-color: var(--gs-color-danger-border);
-  color: var(--gs-color-danger);
+  /* --gs-color-danger (red-500) on red-10 only measures ~4.38:1, just under
+     the 4.5:1 AA floor — red-600 (already used as --gs-color-danger-hover)
+     clears it at ~5.88:1. */
+  color: var(--gs-color-danger-hover);
 }
 :host([variant='danger-secondary']) .gs-button:hover {
   background: var(--gs-prim-red-50);

@@ -1,0 +1,128 @@
+/**
+ * gs-chip-field — Shadow DOM styles
+ *
+ * Token chain format: --cf-<role> → --prim-* → hex fallback
+ */
+
+:host {
+  --cf-radius: var(--gs-radius-full, 9999px);
+  --cf-font: var(--gs-prim-font-primary);
+  --cf-gap: var(--gs-prim-space-1, 4px);
+  --cf-text: var(--gs-prim-grey-700, #1e293b);
+  --cf-close-color: var(--gs-prim-grey-400, #64748b);
+
+  --cf-avatar-size: 16px;
+  --cf-font-size: var(--gs-prim-font-size-sm, 12px);
+  --cf-font-weight: var(--gs-prim-font-weight-medium, 500);
+  --cf-padding: var(--gs-prim-space-1, 4px);
+
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  gap: var(--cf-gap);
+  border-radius: var(--cf-radius);
+  padding: var(--cf-padding);
+  font-family: var(--cf-font);
+  font-size: var(--cf-font-size);
+  font-weight: var(--cf-font-weight);
+  color: var(--cf-text);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+:host([size='lg']) {
+  --cf-avatar-size: 24px;
+  --cf-font-size: var(--gs-prim-font-size-lg, 16px);
+  --cf-font-weight: var(--gs-prim-font-weight-semibold, 600);
+  /* Less left padding than the other 3 sides — the avatar already gives a
+     visual inset on that side. */
+  --cf-padding: var(--gs-prim-space-1, 4px) var(--gs-prim-space-2, 8px) var(--gs-prim-space-1, 4px)
+    var(--gs-prim-space-1, 4px);
+  --cf-text: var(--gs-prim-grey-900, #030712);
+}
+
+/* Blue/10 background */
+:host([status='default']) {
+  background: var(--gs-prim-blue-10, #eef6ff);
+}
+
+/* Yellow/10 background */
+:host([status='caution']) {
+  background: var(--gs-prim-yellow-10, #fefce8);
+}
+
+/* Red/10 background */
+:host([status='error']) {
+  background: var(--gs-prim-red-10, #fef1f2);
+}
+
+.gs-cf-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--cf-avatar-size);
+  height: var(--cf-avatar-size);
+  border-radius: 50%;
+  overflow: hidden;
+  font-size: calc(var(--cf-avatar-size) * 0.4375);
+}
+
+:host(:not(:has([slot='avatar']))) .gs-cf-avatar {
+  display: none;
+}
+
+::slotted([slot='avatar']) {
+  width: 100%;
+  height: 100%;
+}
+
+.gs-cf-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--cf-avatar-size);
+  height: var(--cf-avatar-size);
+}
+
+:host(:not(:has([slot='icon']))) .gs-cf-icon-wrap {
+  display: none;
+}
+
+::slotted([slot='icon']) {
+  width: 100%;
+  height: 100%;
+}
+
+.gs-cf-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gs-cf-close {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: var(--cf-close-color);
+  cursor: pointer;
+  transition:
+    color 120ms ease,
+    background 120ms ease;
+}
+
+.gs-cf-close:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--gs-prim-grey-700, #1e293b);
+}
+
+.gs-cf-close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--gs-color-brand, #1852fe);
+}

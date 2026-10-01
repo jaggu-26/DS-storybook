@@ -1,0 +1,219 @@
+/**
+ * gs-confirm-modal — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --cm-<role> → --gs-color-* / --gs-prim-* → hex fallback
+ *
+ * Figma cites 10px dialog radius here — deliberately smaller than gs-modal's
+ * --gs-radius-xl, per the source spec's own comment ("Figma uses 10px, not
+ * the design-system radius-xl").
+ */
+
+:host {
+  display: contents;
+  font-family: var(--gs-prim-font-primary);
+}
+
+.gs-cm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gs-prim-space-4, 16px);
+  background: rgba(3, 7, 18, 0.5);
+  backdrop-filter: blur(2px);
+  animation: gs-cm-fade 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-cm-overlay,
+  .gs-cm-dialog {
+    animation: none;
+  }
+}
+
+.gs-cm-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  max-height: calc(100vh - 64px);
+  background: var(--gs-color-surface-default, #ffffff);
+  border-radius: 10px;
+  box-shadow: var(--gs-shadow-modal, 0 20px 48px rgba(0, 0, 0, 0.18));
+  overflow: hidden;
+  outline: none;
+  animation: gs-cm-up 200ms ease;
+}
+
+.gs-cm-header {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding: 16px 16px 0;
+}
+
+.gs-cm-close {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: var(--gs-radius-sm, 4px);
+  color: var(--gs-color-text-secondary, #475569);
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.gs-cm-close:hover {
+  background: var(--gs-color-surface-subtle, #f1f5f9);
+  color: var(--gs-color-text-default, #0e1a33);
+}
+
+.gs-cm-close:focus-visible {
+  outline: 2px solid var(--gs-color-brand, #1852fe);
+  outline-offset: 2px;
+}
+
+.gs-cm-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px 24px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.gs-cm-illustration {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+}
+
+:host(:not(:has([slot='illustration']))) .gs-cm-illustration {
+  display: none;
+}
+
+::slotted([slot='illustration']) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.gs-cm-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  text-align: center;
+}
+
+.gs-cm-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: var(--gs-prim-font-weight-bold, 700);
+  line-height: 24px;
+  color: var(--gs-prim-blue-900, #001e4c);
+  text-align: center;
+}
+
+.gs-cm-desc {
+  margin: 0;
+  font-size: var(--gs-prim-font-size-md, 14px);
+  font-weight: var(--gs-prim-font-weight-regular, 400);
+  line-height: 20px;
+  color: var(--gs-prim-grey-500, #475569);
+  text-align: center;
+}
+
+.gs-cm-remarks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+
+.gs-cm-remarks-label {
+  display: flex;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+  line-height: 16px;
+  color: var(--gs-prim-grey-600, #334154);
+}
+
+.gs-cm-remarks-required {
+  color: var(--gs-color-danger, #dc2625);
+}
+
+.gs-cm-remarks-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 98px;
+  padding: 10px;
+  border: 1px solid var(--gs-prim-grey-200, #cbd5e1);
+  border-radius: 10px;
+  outline: none;
+  font-family: var(--gs-prim-font-primary);
+  font-size: var(--gs-prim-font-size-md, 14px);
+  line-height: 20px;
+  color: var(--gs-color-text-default, #0e1a33);
+  resize: vertical;
+  transition: border-color 120ms ease;
+}
+
+.gs-cm-remarks-textarea::placeholder {
+  color: var(--gs-color-text-placeholder, #94a3b8);
+}
+
+.gs-cm-remarks-textarea:focus {
+  border-color: var(--gs-color-brand, #1852fe);
+}
+
+.gs-cm-remarks-count {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--gs-prim-grey-400, #64748b);
+  text-align: right;
+}
+
+.gs-cm-footer {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  padding: 16px;
+  flex-shrink: 0;
+}
+
+.gs-cm-footer gs-button {
+  flex: 1 1 0;
+}
+
+@keyframes gs-cm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gs-cm-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

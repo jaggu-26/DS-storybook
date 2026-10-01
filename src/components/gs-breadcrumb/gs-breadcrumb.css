@@ -1,0 +1,172 @@
+/**
+ * gs-breadcrumb — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --bc-<role> → --color-* / --prim-* → hex fallback
+ *
+ * CSS custom properties inherit through the Shadow DOM boundary.
+ * Consumers override on :root — changes cascade automatically.
+ */
+
+:host {
+  /* Ancestor link */
+  --bc-link-color: var(--gs-prim-grey-500, #475569);
+  --bc-link-hover: var(--gs-color-brand, #1852fe);
+  --bc-link-weight: var(--gs-prim-font-weight-regular, 400);
+  --bc-focus-color: var(--gs-color-brand, #1852fe);
+
+  /* Disabled ancestor */
+  --bc-disabled-color: var(--gs-color-border-default, #e2e8f0);
+
+  /* Current page */
+  --bc-current-color: var(--gs-prim-grey-800, #10172a);
+  --bc-current-weight: var(--gs-prim-font-weight-semibold, 600);
+
+  /* Separator */
+  --bc-sep-color: var(--gs-prim-grey-100, #e2e8f0);
+  --bc-sep-padding: 0 8px;
+
+  /* Shared — the spec's own scale (12/13/14px) is a size step below this
+     repo's semantic font tokens (12/14/16px), so md/lg are literal here
+     rather than aliased to --gs-prim-font-size-md/lg. */
+  --bc-font: var(--gs-prim-font-primary);
+  --bc-font-size: 13px;
+  --bc-line-height: 20px;
+  --bc-icon-size: 13px;
+  --bc-ellipsis-radius: var(--gs-radius-sm, 4px);
+
+  display: inline-flex;
+}
+
+:host([size='sm']) {
+  --bc-font-size: var(--gs-prim-font-size-sm, 12px);
+  --bc-line-height: 18px;
+  --bc-icon-size: var(--gs-prim-font-size-sm, 12px);
+  --bc-sep-padding: 0 6px;
+}
+
+:host([size='lg']) {
+  --bc-font-size: 14px;
+  --bc-line-height: 22px;
+  --bc-icon-size: 14px;
+  --bc-sep-padding: 0 10px;
+}
+
+nav {
+  display: block;
+}
+
+/* ── List ──────────────────────────────────────────────────────────────────── */
+.gs-bc-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--bc-font);
+  font-size: var(--bc-font-size);
+  line-height: var(--bc-line-height);
+}
+
+.gs-bc-item {
+  display: flex;
+  align-items: center;
+}
+
+/* ── Separator ─────────────────────────────────────────────────────────────── */
+/* --bc-sep-color → --prim-grey-100 → #e2e8f0 */
+.gs-bc-sep {
+  padding: var(--bc-sep-padding);
+  color: var(--bc-sep-color);
+  user-select: none;
+}
+
+/* ── Ancestor link ─────────────────────────────────────────────────────────── */
+/* --bc-link-color → --prim-grey-500 → #475569 (7.6:1 on white — WCAG AA) */
+.gs-bc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--bc-link-color);
+  font-weight: var(--bc-link-weight);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: var(--gs-prim-radius-xs, 2px);
+  transition: color 120ms ease;
+}
+
+/* --bc-link-hover → --color-brand → --prim-marine → #1852fe */
+.gs-bc-link:hover {
+  color: var(--bc-link-hover);
+}
+
+.gs-bc-link:focus-visible {
+  outline: 1.5px solid var(--bc-focus-color);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* --bc-disabled-color → --color-border-default → --prim-grey-100 → #e2e8f0 */
+.gs-bc-link.is-disabled {
+  color: var(--bc-disabled-color);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Current page ──────────────────────────────────────────────────────────── */
+/* --bc-current-color → --prim-grey-800 → #10172a */
+.gs-bc-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--bc-current-color);
+  font-weight: var(--bc-current-weight);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ── Ellipsis (collapsed path) ─────────────────────────────────────────────── */
+.gs-bc-ellipsis {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 20px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--bc-link-color);
+  cursor: pointer;
+  border-radius: var(--bc-ellipsis-radius);
+  transition:
+    color 120ms ease,
+    background 120ms ease;
+}
+
+.gs-bc-ellipsis:hover {
+  background: var(--gs-color-surface-subtle, #f1f5f9);
+  color: var(--bc-link-color);
+}
+
+.gs-bc-ellipsis:focus-visible {
+  outline: 1.5px solid var(--bc-focus-color);
+  outline-offset: 2px;
+}
+
+/* ── Icon slots ────────────────────────────────────────────────────────────── */
+::slotted([slot^='icon-']) {
+  width: var(--bc-icon-size);
+  height: var(--bc-icon-size);
+  flex-shrink: 0;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-bc-link,
+  .gs-bc-ellipsis {
+    transition: none;
+  }
+}

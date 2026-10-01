@@ -1,0 +1,131 @@
+/**
+ * gs-chip-interactive — Shadow DOM styles
+ *
+ * Token chain format: --cia-<role> → --color-* / --prim-* → hex fallback
+ *
+ * Default/hover/outlined-resting appearance is always neutral grey,
+ * regardless of `color` — the colour only appears once selected. Yellow's
+ * selected text is dark rather than white for the same WCAG AA contrast
+ * reason as gs-chip-info's yellow.
+ */
+
+:host {
+  --cia-radius: var(--gs-radius-sm, 4px);
+  --cia-font: var(--gs-prim-font-primary);
+  --cia-font-size: var(--gs-prim-font-size-sm, 12px);
+  --cia-font-weight: var(--gs-prim-font-weight-semibold, 600);
+  --cia-bg: var(--gs-prim-grey-50, #f1f5f9);
+  --cia-bg-hover: var(--gs-prim-grey-100, #e2e8f0);
+  --cia-text: var(--gs-prim-grey-700, #1e293b);
+  --cia-outlined-border: var(--gs-prim-grey-200, #cbd5e1);
+  --cia-focus-ring-color: var(--gs-color-brand, #1852fe);
+
+  display: inline-flex;
+}
+
+.gs-cia-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gs-prim-space-1, 4px);
+  padding: var(--gs-prim-space-3, 12px) var(--gs-prim-space-2, 8px);
+  border-radius: var(--cia-radius);
+  background: var(--cia-bg);
+  color: var(--cia-text);
+  font-family: var(--cia-font);
+  font-size: var(--cia-font-size);
+  font-weight: var(--cia-font-weight);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+:host(:has([slot='icon'])) .gs-cia-btn {
+  padding: var(--gs-prim-space-2, 8px);
+}
+
+:host(:not(:has([slot='icon']))) .gs-cia-icon {
+  display: none;
+}
+
+::slotted([slot='icon']) {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.gs-cia-btn:hover:not(:disabled) {
+  background: var(--cia-bg-hover);
+}
+
+.gs-cia-btn:focus-visible {
+  outline: 1.5px solid var(--cia-focus-ring-color);
+  outline-offset: 2px;
+}
+
+.gs-cia-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Outlined (resting appearance only — selected always fills solid) ────── */
+:host([outlined]) .gs-cia-btn {
+  background: var(--gs-color-surface-default, #ffffff);
+  border-color: var(--cia-outlined-border);
+}
+
+/* Outlined gets its own, lighter hover (white → grey-50) instead of the
+   filled variant's grey-50 → grey-100 — must come after the generic hover
+   rule to win the cascade. */
+:host([outlined]:not([selected])) .gs-cia-btn:hover:not(:disabled) {
+  background: var(--gs-prim-grey-50, #f1f5f9);
+}
+
+:host([outlined][selected]) .gs-cia-btn {
+  border-color: transparent;
+}
+
+/* ── Selected colours ──────────────────────────────────────────────────── */
+:host([selected][color='grey']) .gs-cia-btn {
+  background: var(--gs-prim-grey-600, #334154);
+  color: var(--gs-prim-white, #ffffff);
+}
+
+/* "navy" is a second neutral dark grey (not a blue) — used alongside
+   "grey" for filters like vessel type where two neutral shades are needed. */
+:host([selected][color='navy']) .gs-cia-btn {
+  background: var(--gs-prim-grey-800, #10172a);
+  color: var(--gs-prim-white, #ffffff);
+}
+
+:host([selected][color='blue']) .gs-cia-btn {
+  background: var(--gs-prim-blue-500, #2463eb);
+  color: var(--gs-prim-white, #ffffff);
+}
+
+:host([selected][color='red']) .gs-cia-btn {
+  background: var(--gs-prim-red-500, #dc2625);
+  color: var(--gs-prim-white, #ffffff);
+}
+
+:host([selected][color='yellow']) .gs-cia-btn {
+  background: var(--gs-prim-yellow-500, #ca8a03);
+  color: var(--gs-prim-yellow-900, #412007);
+}
+
+/* Spec's teal-600 (~2.9:1 with white) fails AA — teal-700 is the lightest
+   shade that still clears 4.5:1. */
+:host([selected][color='teal']) .gs-cia-btn {
+  background: var(--gs-prim-teal-700, #008475);
+  color: var(--gs-prim-white, #ffffff);
+}
+
+/* Spec's green-600 (~3.5:1 with white) fails AA — green-700 clears 4.5:1. */
+:host([selected][color='green']) .gs-cia-btn {
+  background: var(--gs-prim-green-700, #147638);
+  color: var(--gs-prim-white, #ffffff);
+}

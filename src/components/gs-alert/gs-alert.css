@@ -1,0 +1,156 @@
+/**
+ * gs-alert — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --alert-<role> → --gs-color-* / --gs-prim-* → hex fallback
+ *
+ * Text/icon colour per type is the darkest shade needed to clear 4.5:1
+ * against its own tinted background — success in particular needs a
+ * noticeably darker shade than the design spec's literal value: the spec's
+ * own teal-700 (#008475) measures ~4.37:1 against its teal-10 background,
+ * failing its own stated WCAG AA requirement. teal-800 is the lightest
+ * shade that actually clears 4.5:1 (~6.63:1).
+ */
+
+:host {
+  display: block;
+  overflow: hidden;
+  max-height: 400px;
+  opacity: 1;
+  transition:
+    max-height 300ms ease,
+    opacity 300ms ease;
+}
+
+:host(.is-dismissing) {
+  max-height: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}
+
+.gs-alert-box {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-prim-space-3, 12px);
+  box-sizing: border-box;
+  border-radius: 5px;
+  border: 0.5px solid transparent;
+  font-family: var(--gs-prim-font-primary);
+}
+
+:host([size='lg']) .gs-alert-box {
+  padding: var(--gs-prim-space-3, 12px);
+  min-height: 52px;
+}
+:host([size='lg']) .gs-alert-title,
+:host([size='lg']) .gs-alert-desc {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+:host([size='sm']) .gs-alert-box {
+  padding: var(--gs-prim-space-2, 8px);
+  gap: var(--gs-prim-space-2, 8px);
+}
+:host([size='sm']) .gs-alert-title,
+:host([size='sm']) .gs-alert-desc {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Info — blue/10 bg · blue/100 border · blue/700 text (10:1, comfortably passes) */
+:host([type='info']) .gs-alert-box {
+  background: var(--gs-prim-blue-10, #eef6ff);
+  border-color: var(--gs-prim-blue-100, #bedbfe);
+  color: var(--gs-prim-blue-700, #1d40af);
+}
+
+/* Success — teal/10 bg · teal/200 border · teal/800 text (see file header note) */
+:host([type='success']) .gs-alert-box {
+  background: var(--gs-prim-teal-10, #e6fefb);
+  border-color: var(--gs-prim-teal-200, #7cf7e8);
+  color: var(--gs-prim-teal-800, #006559);
+}
+
+/* Warning — yellow/10 bg · yellow/100 border · yellow/700 text */
+:host([type='warning']) .gs-alert-box {
+  background: var(--gs-prim-yellow-10, #fefce8);
+  border-color: var(--gs-prim-yellow-100, #feef89);
+  color: var(--gs-prim-yellow-700, #844d0f);
+}
+
+/* Error — red/10 bg · red/100 border · red/700 text */
+:host([type='error']) .gs-alert-box {
+  background: var(--gs-prim-red-10, #fef1f2);
+  border-color: var(--gs-prim-red-100, #fecaca);
+  color: var(--gs-prim-red-700, #981b1b);
+}
+
+.gs-alert-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.gs-alert-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gs-alert-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gs-alert-title {
+  margin: 0;
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+  color: inherit;
+}
+
+.gs-alert-desc {
+  margin: 0;
+  color: inherit;
+  opacity: 0.85;
+  line-height: var(--gs-prim-line-height-relaxed, 1.65);
+}
+
+.gs-alert-action {
+  flex-shrink: 0;
+}
+
+:host(:not(:has([slot='action']))) .gs-alert-action {
+  display: none;
+}
+
+.gs-alert-close {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+  border-radius: 2px;
+  transition: opacity 120ms ease;
+}
+
+.gs-alert-close:hover {
+  opacity: 1;
+}
+
+.gs-alert-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

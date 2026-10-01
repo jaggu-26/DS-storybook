@@ -15,6 +15,7 @@ const SIZES = ['sm', 'md', 'lg'] as const;
 const meta: Meta = {
   title: 'Components/Button',
   component: 'gs-button',
+  tags: ['version:v1'],
   argTypes: {
     variant: { control: 'select', options: VARIANTS },
     size: { control: 'select', options: SIZES },
@@ -84,12 +85,36 @@ export const WithIcons: Story = {
   render: () => html`
     <div style="display:flex; gap:0.75rem; align-items:center;">
       <gs-button>
-        <span slot="icon-left">★</span>
+        <svg
+          slot="icon-left"
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <path
+            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"
+          />
+        </svg>
         Icon left
       </gs-button>
       <gs-button>
         Icon right
-        <span slot="icon-right">→</span>
+        <svg
+          slot="icon-right"
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
       </gs-button>
     </div>
   `,

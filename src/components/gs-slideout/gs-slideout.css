@@ -1,0 +1,179 @@
+/**
+ * gs-slideout — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --gs-so-<role> → --gs-color-* / --gs-prim-* → hex fallback
+ */
+
+:host {
+  font-family: var(--gs-prim-font-primary);
+}
+
+.gs-so-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(3, 7, 18, 0.4);
+  backdrop-filter: blur(1px);
+  animation: gs-so-fade 150ms ease;
+}
+
+.gs-so-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 901;
+  width: var(--gs-so-width, 480px);
+  max-width: calc(100vw - 32px);
+  display: flex;
+  flex-direction: column;
+  background: var(--gs-color-surface-default, #ffffff);
+  box-shadow: var(--gs-prim-shadow-xl, 0 20px 48px rgba(0, 0, 0, 0.18));
+  outline: none;
+  /* Hidden (and out of the tab order/hit-testing) whenever closed, but the
+     visibility flip is delayed until the slide-out transition finishes —
+     switching instantly would cut the closing animation off mid-slide. */
+  visibility: hidden;
+  transition:
+    transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 250ms;
+}
+
+.gs-so-panel.is-open {
+  visibility: visible;
+  transition:
+    transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0s;
+}
+
+:host([side='right']) .gs-so-panel {
+  right: 0;
+  border-left: 1px solid var(--gs-color-border-default, #e2e8f0);
+  transform: translateX(100%);
+}
+
+:host([side='left']) .gs-so-panel {
+  left: 0;
+  border-right: 1px solid var(--gs-color-border-default, #e2e8f0);
+  transform: translateX(-100%);
+}
+
+/* Must match (or exceed) the side rules' specificity above — the
+   attribute selector inside :host([side=...]) makes them more specific
+   than a bare `.gs-so-panel.is-open` would be, so that alone never won. */
+:host([side='right']) .gs-so-panel.is-open,
+:host([side='left']) .gs-so-panel.is-open {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-so-overlay {
+    animation: none;
+  }
+  /* Same specificity note as the non-reduced-motion rules above — these
+     must match :host([side=...]) .gs-so-panel's specificity to actually
+     override its transform. */
+  :host([side='right']) .gs-so-panel,
+  :host([side='left']) .gs-so-panel {
+    transform: none;
+    opacity: 0;
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 150ms;
+  }
+  :host([side='right']) .gs-so-panel.is-open,
+  :host([side='left']) .gs-so-panel.is-open {
+    opacity: 1;
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 0s;
+  }
+}
+
+.gs-so-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gs-prim-space-3, 12px);
+  padding: var(--gs-prim-space-5, 20px) var(--gs-prim-space-6, 24px);
+  border-bottom: 1px solid var(--gs-color-border-default, #e2e8f0);
+  flex-shrink: 0;
+}
+
+.gs-so-title {
+  margin: 0;
+  font-size: var(--gs-prim-font-size-lg, 16px);
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+  color: var(--gs-color-text-default, #0e1a33);
+}
+
+.gs-so-close {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  padding: 4px;
+  border-radius: var(--gs-radius-sm, 4px);
+  color: var(--gs-color-text-secondary, #475569);
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+.gs-so-close:hover {
+  background: var(--gs-color-surface-subtle, #f1f5f9);
+  color: var(--gs-color-text-default, #0e1a33);
+}
+
+.gs-so-close:focus-visible {
+  outline: 2px solid var(--gs-color-brand, #1852fe);
+  outline-offset: 2px;
+}
+
+.gs-so-body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--gs-prim-space-6, 24px);
+  overflow-y: auto;
+  color: var(--gs-color-text-default, #0e1a33);
+  font-size: var(--gs-prim-font-size-md, 14px);
+  line-height: var(--gs-prim-line-height-normal, 1.5);
+}
+
+.gs-so-footer {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: var(--gs-prim-space-3, 12px);
+  padding: var(--gs-prim-space-4, 16px) var(--gs-prim-space-6, 24px);
+  border-top: 1px solid var(--gs-color-border-default, #e2e8f0);
+}
+
+:host(:not(:has([slot='footer']))) .gs-so-footer {
+  display: none;
+}
+
+.gs-so-announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes gs-so-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

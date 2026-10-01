@@ -1,0 +1,70 @@
+/**
+ * gs-chip-status — Shadow DOM styles
+ *
+ * Token chain format: --cs-<role> → --prim-* → hex fallback
+ * Colour-meaning pairs match the Design Tokens table exactly (background /
+ * text already verified ≥4.5:1 in the source spec).
+ */
+
+:host {
+  --cs-radius: var(--gs-radius-sm, 4px);
+  --cs-font: var(--gs-prim-font-primary);
+  --cs-font-size: var(--gs-prim-font-size-sm, 12px);
+  --cs-font-weight: var(--gs-prim-font-weight-semibold, 600);
+  --cs-line-height: var(--gs-prim-space-4, 16px);
+
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  border-radius: var(--cs-radius);
+  padding: 4px var(--gs-prim-space-2, 8px);
+  font-family: var(--cs-font);
+  font-size: var(--cs-font-size);
+  font-weight: var(--cs-font-weight);
+  line-height: var(--cs-line-height);
+  white-space: nowrap;
+}
+
+/* Inactive, Archived, Neutral */
+:host([color='grey']) {
+  background: var(--gs-prim-grey-100, #e2e8f0);
+  color: var(--gs-prim-grey-700, #1e293b);
+}
+
+/* Processing, In progress, Informational */
+:host([color='blue']) {
+  background: var(--gs-prim-blue-50, #dbeafe);
+  color: var(--gs-prim-blue-700, #1d40af);
+}
+
+/* Active, Completed, Success */
+:host([color='green']) {
+  background: var(--gs-prim-green-100, #bdeecf);
+  color: var(--gs-prim-green-800, #0e4f26);
+}
+
+/* Synced, Connected, Live */
+:host([color='teal']) {
+  background: var(--gs-prim-teal-100, #99fbef);
+  color: var(--gs-prim-teal-900, #01443c);
+}
+
+/* Pending, Awaiting, Review needed */
+:host([color='yellow']) {
+  background: var(--gs-prim-yellow-100, #feef89);
+  color: var(--gs-prim-yellow-800, #713e11);
+}
+
+/* Warning, Attention required */
+:host([color='orange']) {
+  background: var(--gs-prim-orange-100, #ffb988);
+  color: var(--gs-prim-orange-900, #5c2a06);
+}
+
+/* Error, Failed, Critical */
+/* text uses red-700, not the spec's red-600 — red-600 on red-100 measures
+   ~4.48:1, just under the 4.5:1 AA floor despite the source doc's claim */
+:host([color='red']) {
+  background: var(--gs-prim-red-100, #fecaca);
+  color: var(--gs-prim-red-700, #981b1b);
+}

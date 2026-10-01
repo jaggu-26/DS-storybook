@@ -1,0 +1,113 @@
+/**
+ * gs-popover — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --gp-<role> → --gs-color-* / --gs-prim-* → hex fallback
+ */
+
+:host {
+  display: inline-block;
+  font-family: var(--gs-prim-font-primary);
+}
+
+.gs-pop-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.gs-popover {
+  position: absolute;
+  z-index: 1100;
+  background: var(--gs-color-surface-default, #ffffff);
+  border: 1px solid var(--gs-color-border-default, #e2e8f0);
+  border-radius: var(--gs-radius-md, 8px);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.06);
+  padding: var(--gs-prim-space-1, 4px);
+
+  --gp-tx: 0px;
+  --gp-ty: -4px;
+
+  opacity: 0;
+  transform: scale(0.95) translate(var(--gp-tx), var(--gp-ty));
+  pointer-events: none;
+  transition:
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gs-popover.is-open {
+  opacity: 1;
+  transform: scale(1) translate(var(--gp-tx), 0px);
+  pointer-events: all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-popover {
+    transition: opacity 120ms ease;
+    transform: none;
+  }
+  .gs-popover.is-open {
+    transform: none;
+  }
+}
+
+.gs-popover--bottom {
+  top: calc(100% + 8px);
+  left: 0;
+  transform-origin: top left;
+}
+.gs-popover--bottom-center {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform-origin: top center;
+  --gp-tx: -50%;
+}
+.gs-popover--bottom-right {
+  top: calc(100% + 8px);
+  right: 0;
+  transform-origin: top right;
+}
+
+.gs-popover--top {
+  bottom: calc(100% + 8px);
+  left: 0;
+  transform-origin: bottom left;
+  --gp-ty: 4px;
+}
+.gs-popover--top-center {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform-origin: bottom center;
+  --gp-tx: -50%;
+  --gp-ty: 4px;
+}
+.gs-popover--top-right {
+  bottom: calc(100% + 8px);
+  right: 0;
+  transform-origin: bottom right;
+  --gp-ty: 4px;
+}
+
+.gs-popover--left {
+  right: calc(100% + 8px);
+  top: 0;
+  transform-origin: right top;
+  --gp-tx: 4px;
+  --gp-ty: 0px;
+}
+.gs-popover--right {
+  left: calc(100% + 8px);
+  top: 0;
+  transform-origin: left top;
+  --gp-tx: -4px;
+  --gp-ty: 0px;
+}
+
+.gs-popover-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

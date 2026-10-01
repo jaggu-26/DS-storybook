@@ -1,0 +1,112 @@
+/**
+ * gs-tabs — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --tabs-<role> → --gs-color-* / --gs-prim-* → hex fallback
+ */
+
+:host {
+  display: block;
+  font-family: var(--gs-prim-font-primary);
+
+  --tabs-text: var(--gs-color-text-secondary, #475569);
+  --tabs-text-hover: var(--gs-color-text-default, #0e1a33);
+  --tabs-text-active: var(--gs-color-brand, #1852fe);
+  --tabs-text-disabled: var(--gs-color-text-disabled, #94a3b8);
+  --tabs-border: var(--gs-color-border-default, #e2e8f0);
+  --tabs-count-bg: var(--gs-prim-grey-100, #e2e8f0);
+  --tabs-pill-track-bg: var(--gs-color-surface-subtle, #f1f5f9);
+  --tabs-pill-active-bg: var(--gs-color-surface-default, #ffffff);
+  --tabs-pill-active-shadow: var(--gs-prim-shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.06));
+  --tabs-focus-ring: var(--gs-color-brand, #1852fe);
+}
+
+.gs-tabs-list {
+  display: flex;
+}
+
+.gs-tabs-tab {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gs-prim-space-2, 8px);
+  padding: var(--gs-prim-space-2, 8px) var(--gs-prim-space-3, 12px);
+  cursor: pointer;
+  font-family: var(--gs-prim-font-primary);
+  font-size: var(--gs-prim-font-size-md, 14px);
+  font-weight: var(--gs-prim-font-weight-medium, 500);
+  color: var(--tabs-text);
+  white-space: nowrap;
+  transition: color 120ms ease;
+}
+
+.gs-tabs-tab:hover:not(:disabled) {
+  color: var(--tabs-text-hover);
+}
+
+.gs-tabs-tab:disabled {
+  color: var(--tabs-text-disabled);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.gs-tabs-tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--tabs-focus-ring);
+  border-radius: var(--gs-radius-sm, 4px);
+}
+
+.gs-tabs-count {
+  font-size: var(--gs-prim-font-size-xs, 11px);
+  background: var(--tabs-count-bg);
+  border-radius: var(--gs-radius-full, 9999px);
+  padding: 1px 6px;
+}
+
+.gs-tabs-panel {
+  padding: var(--gs-prim-space-4, 16px) 0;
+}
+
+.gs-tabs-panel[hidden] {
+  display: none;
+}
+
+/* ── Line variant (default) ───────────────────────────────────────────────── */
+:host([variant='line']) .gs-tabs-list {
+  border-bottom: 1px solid var(--tabs-border);
+  gap: 0;
+}
+
+:host([variant='line']) .gs-tabs-tab {
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: var(--gs-prim-space-3, 12px) var(--gs-prim-space-4, 16px);
+  border-radius: 0;
+}
+
+:host([variant='line']) .gs-tabs-tab.is-active {
+  color: var(--tabs-text-active);
+  border-bottom-color: var(--tabs-text-active);
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+}
+
+/* ── Pill variant ──────────────────────────────────────────────────────────── */
+:host([variant='pill']) .gs-tabs-list {
+  display: inline-flex;
+  gap: var(--gs-prim-space-1, 4px);
+  padding: var(--gs-prim-space-1, 4px);
+  background: var(--tabs-pill-track-bg);
+  border-radius: var(--gs-radius-md, 8px);
+}
+
+:host([variant='pill']) .gs-tabs-tab {
+  border-radius: var(--gs-radius-sm, 4px);
+}
+
+:host([variant='pill']) .gs-tabs-tab.is-active {
+  background: var(--tabs-pill-active-bg);
+  color: var(--tabs-text-hover);
+  box-shadow: var(--tabs-pill-active-shadow);
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+}
