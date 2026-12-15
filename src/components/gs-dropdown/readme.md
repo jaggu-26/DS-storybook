@@ -21,10 +21,10 @@ multi-select (chips + Apply footer).
 | `loading`     | `loading`     | Shows skeleton placeholder rows instead of the option list (e.g. while fetching).                                                     | `boolean`             | `false`     |
 | `multiple`    | `multiple`    | Multi-select — selections render as chips in the trigger; the panel stays open until Apply is clicked. Reflected → :host([multiple]). | `boolean`             | `false`     |
 | `options`     | --            | Selectable options. `group` values are rendered as section headers when they change between consecutive options.                      | `GSDropdownOption[]`  | `[]`        |
-| `placeholder` | `placeholder` |                                                                                                                                       | `string`              | `"Select…"` |
+| `placeholder` | `placeholder` |                                                                                                                                       | `string`              | `'Select…'` |
 | `required`    | `required`    | Shows a required marker next to the label.                                                                                            | `boolean`             | `false`     |
-| `size`        | `size`        | 40px (lg, default) or 32px (sm) trigger height — matches gs-text-field sizes. Reflected → :host([size]).                              | `"lg" \| "sm"`        | `"lg"`      |
-| `value`       | `value`       | Selected value (single mode) or values (multi mode). Mutable.                                                                         | `string \| string[]`  | `""`        |
+| `size`        | `size`        | 40px (lg, default) or 32px (sm) trigger height — matches gs-text-field sizes. Reflected → :host([size]).                              | `"lg" \| "sm"`        | `'lg'`      |
+| `value`       | `value`       | Selected value (single mode) or values (multi mode). Mutable.                                                                         | `string \| string[]`  | `''`        |
 
 
 ## Events

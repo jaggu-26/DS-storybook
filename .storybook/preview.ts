@@ -15,6 +15,33 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
+    options: {
+      // Default sort is alphabetical by title segment, which would put
+      // "Charts" ahead of "Chips"/"Dropdown"/etc. It belongs last within
+      // Components (after TextField), so it's pinned explicitly here.
+      storySort: {
+        method: '',
+        order: [
+          'Components',
+          [
+            'Banners',
+            'Badge',
+            'Breadcrumb',
+            'Button',
+            'Chips',
+            'Dropdown',
+            'Modal',
+            'Popover',
+            'Side Navigation',
+            'Slideout',
+            'Table',
+            'Tabs',
+            'TextField',
+            'Charts',
+          ],
+        ],
+      },
+    },
   },
 };
 

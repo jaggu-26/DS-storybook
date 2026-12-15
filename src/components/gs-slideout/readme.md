@@ -23,7 +23,7 @@ breakpoint/swipe-to-dismiss behavior, none of which exist here yet.
 | `heading`      | `heading`       | Header heading text.                                                                                             | `string \| undefined` | `undefined` |
 | `maskClosable` | `mask-closable` | Clicking the backdrop closes the panel.                                                                          | `boolean`             | `true`      |
 | `open`         | `open`          | Controls visibility. Unlike gs-modal, the panel stays mounted while closed so its slide-out transition can play. | `boolean`             | `false`     |
-| `side`         | `side`          | Which screen edge the panel slides from. Reflected → :host([side]).                                              | `"left" \| "right"`   | `"right"`   |
+| `side`         | `side`          | Which screen edge the panel slides from. Reflected → :host([side]).                                              | `"left" \| "right"`   | `'right'`   |
 | `width`        | `width`         | Panel width in px (capped at `calc(100vw - 32px)` so it never overflows a narrow viewport).                      | `number`              | `480`       |
 
 

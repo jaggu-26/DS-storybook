@@ -57,22 +57,22 @@
     "@stencil/core": "^4.27.1",
     "@stencil/sass": "^3.2.3",
     "@stencil/vitest": "^1.14.0",
+    "@storybook/addon-a11y": "^10.5.7",
+    "@storybook/addon-docs": "^10.5.7",
+    "@storybook/web-components-vite": "^10.5.7",
     "@typescript-eslint/eslint-plugin": "^8.15.0",
     "@typescript-eslint/parser": "^8.15.0",
     "@vitest/browser-playwright": "^4.0.0",
     "eslint": "^9.15.0",
+    "eslint-plugin-storybook": "^10.5.7",
     "husky": "^9.1.7",
     "lint-staged": "^15.2.10",
+    "lit": "latest",
     "playwright": "^1.52.0",
     "prettier": "^3.3.3",
-    "typescript": "^5.6.3",
-    "vitest": "^4.0.0",
     "storybook": "^10.5.7",
-    "@storybook/web-components-vite": "^10.5.7",
-    "@storybook/addon-a11y": "^10.5.7",
-    "@storybook/addon-docs": "^10.5.7",
-    "lit": "latest",
-    "eslint-plugin-storybook": "^10.5.7"
+    "typescript": "^5.6.3",
+    "vitest": "^4.0.0"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
@@ -81,5 +81,8 @@
     "*.{ts,tsx,css,scss,json,md}": [
       "prettier --write"
     ]
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1"
   }
 }

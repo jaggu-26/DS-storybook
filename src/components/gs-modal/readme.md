@@ -20,7 +20,7 @@ which has a purpose-built centred layout for that case.
 | `heading`      | `heading`       | Heading text — not `title`, which is a reserved global HTML attribute (tooltip).                                                                  | `string \| undefined`                    | `undefined` |
 | `maskClosable` | `mask-closable` | Clicking the backdrop closes the modal. Set false for destructive confirmations so the user must explicitly choose an action.                     | `boolean`                                | `true`      |
 | `open`         | `open`          | Controls visibility. The component renders nothing while false.                                                                                   | `boolean`                                | `false`     |
-| `size`         | `size`          | Width variant. `full` also caps height to the viewport (minus a 64px safe zone), for content that needs maximum space. Reflected → :host([size]). | `"full" \| "lg" \| "md" \| "sm" \| "xl"` | `"md"`      |
+| `size`         | `size`          | Width variant. `full` also caps height to the viewport (minus a 64px safe zone), for content that needs maximum space. Reflected → :host([size]). | `"full" \| "lg" \| "md" \| "sm" \| "xl"` | `'md'`      |
 
 
 ## Events

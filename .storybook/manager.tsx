@@ -2,6 +2,21 @@ import React from 'react';
 import { addons } from 'storybook/manager-api';
 import type { API_HashEntry } from 'storybook/manager-api';
 
+/**
+ * Storybook core shows a "Change status: New" review button (a plain "+"
+ * glyph) next to every sidebar row that hasn't had its status manually set
+ * yet — this is why recently-added components (e.g. Charts) show a "+"
+ * that older, already-reviewed components don't. It's chrome for an
+ * internal review workflow we don't use, not something tied to component
+ * quality, so it's hidden sidebar-wide here rather than clicked away one
+ * row at a time (which only "fixes" it for whoever clicks it, per browser).
+ */
+const style = document.createElement('style');
+style.textContent = `
+  [data-testid="tree-change-status-button"] { display: none !important; }
+`;
+document.head.appendChild(style);
+
 const VERSION_TAG_PREFIX = 'version:';
 
 function readVersion(item: API_HashEntry): string | null {

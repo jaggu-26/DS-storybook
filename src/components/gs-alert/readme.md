@@ -21,8 +21,8 @@ is a consistent, recognizable semantic meaning across the app.
 | `description` | `description` | Secondary description text.                                                                                                                                       | `string \| undefined`                         | `undefined` |
 | `heading`     | `heading`     | Bold title line.                                                                                                                                                  | `string \| undefined`                         | `undefined` |
 | `showIcon`    | `show-icon`   | Shows the type icon.                                                                                                                                              | `boolean`                                     | `true`      |
-| `size`        | `size`        | lg = 52px min-height, 14px text (default) · sm = 8px padding, 12px text. Reflected → :host([size]).                                                               | `"lg" \| "sm"`                                | `"lg"`      |
-| `type`        | `type`        | Semantic type — drives the icon and colour. Reflected → :host([type]).                                                                                            | `"error" \| "info" \| "success" \| "warning"` | `"info"`    |
+| `size`        | `size`        | lg = 52px min-height, 14px text (default) · sm = 8px padding, 12px text. Reflected → :host([size]).                                                               | `"lg" \| "sm"`                                | `'lg'`      |
+| `type`        | `type`        | Semantic type — drives the icon and colour. Reflected → :host([type]).                                                                                            | `"error" \| "info" \| "success" \| "warning"` | `'info'`    |
 
 
 ## Events

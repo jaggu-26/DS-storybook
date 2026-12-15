@@ -7,11 +7,11 @@
 
 | Property    | Attribute    | Description                                                                                                 | Type                   | Default        |
 | ----------- | ------------ | ----------------------------------------------------------------------------------------------------------- | ---------------------- | -------------- |
-| `ariaLabel` | `aria-label` | Label for the `<nav>` landmark.                                                                             | `string`               | `"Breadcrumb"` |
+| `ariaLabel` | `aria-label` | Label for the `<nav>` landmark.                                                                             | `string`               | `'Breadcrumb'` |
 | `items`     | --           | Ordered path segments. Last item without `href` (or any item with `disabled`) renders as non-interactive.   | `GSBreadcrumbItem[]`   | `[]`           |
 | `maxItems`  | `max-items`  | Collapse to an ellipsis when item count exceeds this. Always shows the root and the tail. Ignored when < 2. | `number \| undefined`  | `undefined`    |
-| `separator` | `separator`  | Separator rendered between items.                                                                           | `string`               | `"/"`          |
-| `size`      | `size`       | Text + icon size. sm=12px / md=14px / lg=16px. Reflected → :host([size]).                                   | `"lg" \| "md" \| "sm"` | `"md"`         |
+| `separator` | `separator`  | Separator rendered between items.                                                                           | `string`               | `'/'`          |
+| `size`      | `size`       | Text + icon size. sm=12px / md=14px / lg=16px. Reflected → :host([size]).                                   | `"lg" \| "md" \| "sm"` | `'md'`         |
 
 
 ## Events

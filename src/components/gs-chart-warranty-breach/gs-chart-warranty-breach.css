@@ -1,0 +1,490 @@
+/**
+ * gs-chart-warranty-breach — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --chart-<role> → --gs-color-* / --gs-prim-* → hex fallback
+ *
+ * --chart-wb-speed / --chart-wb-consumption are read at chart-creation time
+ * via getComputedStyle (Chart.js's canvas API can't resolve var() itself) —
+ * overriding them after the chart has already mounted needs a re-render.
+ */
+
+:host {
+  display: block;
+  font-family: var(--gs-prim-font-primary);
+
+  /* Literal, not token-chained — matched exactly against the reference
+     dashboard's SVG gradient stops (full opacity top → 55% bottom). */
+  --chart-wb-speed: #1752fe;
+  --chart-wb-consumption: #9db8ff;
+  --chart-axis-text: var(--gs-color-text-secondary, #64748b);
+  --chart-grid-line: var(--gs-prim-grey-50, #eef2f6);
+  --chart-tooltip-bg: var(--gs-prim-grey-800, #0f1b35);
+  --chart-card-bg: var(--gs-color-surface-default, #ffffff);
+  --chart-card-border: var(--gs-color-border-default, #e2e8f0);
+  --chart-toggle-active-bg: var(--gs-prim-grey-800, #0f1b35);
+  --chart-toggle-active-text: var(--gs-prim-white, #ffffff);
+  --chart-toggle-text: var(--gs-color-text-secondary, #475569);
+}
+
+.gs-chart-card {
+  background: var(--chart-card-bg);
+  /* Border/radius/shadow/padding are literal, not token-chained — matched
+     pixel-for-pixel against the reference dashboard's computed styles
+     rather than the design system's own card scale. */
+  border: 0.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 20px 20px 15px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  position: relative;
+}
+
+.gs-chart-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gs-prim-space-2, 8px);
+}
+
+.gs-chart-drag {
+  color: var(--gs-prim-grey-300, #cbd5e1);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.gs-chart-title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.gs-chart-title {
+  margin: 0;
+  font-size: var(--gs-prim-font-size-sm, 13px);
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+  color: var(--gs-color-text-default, #0f1b35);
+}
+
+.gs-chart-subtitle {
+  margin: 2px 0 0;
+  font-size: var(--gs-prim-font-size-xs, 11px);
+  color: var(--chart-axis-text);
+}
+
+.gs-chart-viewmode {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-space-xs, 4px);
+  font-size: var(--gs-prim-font-size-xs, 11px);
+  flex-shrink: 0;
+}
+
+.gs-chart-viewmode button {
+  all: unset;
+  cursor: pointer;
+  color: var(--chart-axis-text);
+  padding: 2px;
+}
+
+.gs-chart-viewmode button.is-active {
+  color: var(--gs-color-text-default, #0f1b35);
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+}
+
+.gs-chart-viewmode-sep {
+  color: var(--gs-prim-grey-200, #cbd5e1);
+}
+
+.gs-chart-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--gs-prim-space-2, 8px);
+  margin-top: var(--gs-prim-space-3, 12px);
+}
+
+.gs-chart-toggle {
+  display: inline-flex;
+  background: var(--gs-prim-grey-50, #f1f5f9);
+  border-radius: var(--gs-radius-sm, 6px);
+  padding: 2px;
+  gap: 2px;
+}
+
+.gs-chart-toggle button {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: var(--gs-radius-sm, 5px);
+  font-size: var(--gs-prim-font-size-xs, 11px);
+  font-weight: var(--gs-prim-font-weight-medium, 500);
+  color: var(--chart-toggle-text);
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+
+.gs-chart-toggle button.is-active {
+  background: var(--chart-toggle-active-bg);
+  color: var(--chart-toggle-active-text);
+}
+
+.gs-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-prim-space-3, 12px);
+  font-size: var(--gs-prim-font-size-xs, 11px);
+  color: var(--gs-color-text-secondary, #475569);
+}
+
+.gs-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gs-chart-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.gs-chart-legend-dot--speed {
+  background: var(--chart-wb-speed);
+}
+
+.gs-chart-legend-dot--consumption {
+  background: var(--chart-wb-consumption);
+}
+
+.gs-chart-canvas-wrap {
+  position: relative;
+  margin-top: var(--gs-prim-space-4, 16px);
+  width: 100%;
+}
+
+.gs-chart-canvas-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ── Shared chrome: drag handle, AI/Delete icon buttons ──────────────────
+   Pixel-matched against the reference dashboard's computed styles, not
+   token-chained — see gs-chart-warranty-breach.tsx's chart-chrome import. */
+.gs-chart-drag {
+  font-size: 18px;
+  color: #999999;
+  line-height: 22px;
+  cursor: grab;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.gs-chart-drag:active {
+  cursor: grabbing;
+}
+
+.gs-chart-header-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.gs-chart-icon-btn {
+  all: unset;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.gs-chart-icon-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* ── AI "Trend analysis" popover ─────────────────────────────────────── */
+.gs-chart-trend-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  z-index: 50;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    rgba(24, 82, 254, 0.18) 0px 16px 48px,
+    rgba(0, 0, 0, 0.12) 0px 4px 16px;
+  border: 1px solid rgba(24, 82, 254, 0.15);
+}
+
+.gs-chart-trend-pop-header {
+  background: linear-gradient(135deg, #1852fe 0%, #4f46e5 100%);
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gs-chart-trend-pop-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-chart-trend-pop-subtitle {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.gs-chart-trend-pop-dots {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+.gs-chart-trend-pop-close {
+  all: unset;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.gs-chart-trend-pop-body {
+  background: #fff;
+  padding: 14px 14px 12px;
+}
+
+.gs-chart-trend-pop-heading {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0c1e35;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.gs-chart-trend-pop-stats {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gs-chart-trend-pop-stat {
+  flex: 1;
+  background: #f8f9fb;
+  border-radius: 8px;
+  padding: 8px 10px;
+  border: 0.5px solid #eee;
+}
+
+.gs-chart-trend-pop-stat-label {
+  font-size: 9px;
+  color: #aaa;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  margin-bottom: 3px;
+}
+
+.gs-chart-trend-pop-stat-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #888;
+}
+
+.gs-chart-trend-pop-bullet {
+  display: flex;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #f5f7ff;
+  border-left: 3px solid #1852fe;
+  margin-bottom: 8px;
+  align-items: flex-start;
+}
+
+.gs-chart-trend-pop-bullet svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.gs-chart-trend-pop-bullet span {
+  font-size: 12px;
+  color: #333;
+  line-height: 1.55;
+}
+
+.gs-chart-trend-pop-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gs-chart-trend-pop-tag {
+  font-size: 11px;
+  color: #1852fe;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid #1852fe;
+  background: #eef2ff;
+}
+
+/* ── Delete confirmation modal ────────────────────────────────────────── */
+.gs-chart-delete-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 30, 53, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.gs-chart-delete-modal {
+  background: #fff;
+  border-radius: 14px;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  padding: 32px 28px 24px;
+  position: relative;
+  text-align: center;
+}
+
+.gs-chart-delete-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fef2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+
+.gs-chart-delete-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.gs-chart-delete-text {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.gs-chart-delete-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 16px;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-chart-delete-caption {
+  font-size: 13px;
+  color: #475569; /* grey-300 (spec) is only ~2.56:1 on white, failing AA - this grey-500 clears 7.58:1 */
+  margin-bottom: 24px;
+}
+
+.gs-chart-delete-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.gs-chart-delete-cancel,
+.gs-chart-delete-confirm {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.15s;
+}
+
+.gs-chart-delete-cancel {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #0f172a;
+}
+
+.gs-chart-delete-confirm {
+  border: none;
+  background: #dc2626;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+/* ── Empty state ───────────────────────────────────────────────────────── */
+.gs-chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  padding: 24px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.gs-chart-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+}
+
+.gs-chart-empty-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.gs-chart-empty-desc {
+  font-size: 12.5px;
+  color: #475569; /* grey-300 (spec) is only ~2.56:1 on white, failing AA - this grey-500 clears 7.58:1 */
+  max-width: 320px;
+  line-height: 1.5;
+}

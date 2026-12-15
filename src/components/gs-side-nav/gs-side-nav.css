@@ -1,0 +1,385 @@
+/**
+ * gs-side-nav — Shadow DOM styles
+ *
+ * Token chain format (every colour property):
+ *   --snav-<role> → --gs-color-* / --gs-prim-* → hex fallback
+ */
+
+:host {
+  --snav-w-collapsed: 56px;
+  --snav-w-expanded: 260px;
+  --snav-bg: var(--gs-prim-white, #ffffff);
+  --snav-border: var(--gs-prim-grey-100, #e2e8f0);
+  --snav-ease: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --snav-item-r: 5px;
+  --snav-item-color: var(--gs-prim-blue-900, #001e4c);
+  --snav-item-act: var(--gs-prim-marine, #1852fe);
+  --snav-item-hov: var(--gs-prim-grey-50, #f1f5f9);
+  --snav-item-sel: var(--gs-prim-blue-10, #eef6ff);
+  --snav-focus-ring: var(--gs-prim-blue-300, #5fa5f9);
+
+  /* Stretches to the full size of the nearest positioned ancestor (the
+     consumer's container — see the story source) so the backdrop's
+     `left: <collapsed-width>; right: 0;` has a real box to resolve
+     against; .gs-snav itself still only occupies its own 56/260px. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  font-family: var(--gs-prim-font-primary);
+}
+
+/* ═══ SINGLE SIDEBAR ELEMENT ════════════════════════════════════
+   width animates 56 → 260 px. GPU-promoted to minimise transition
+   artefacts, same as the source spec.                             */
+.gs-snav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--snav-w-collapsed);
+  background: var(--snav-bg);
+  border-right: 1px solid var(--snav-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 20;
+
+  will-change: width;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+
+  transition: width var(--snav-ease);
+}
+:host(.is-expanded) .gs-snav {
+  width: var(--snav-w-expanded);
+}
+
+/* ═══ HEADER ══════════════════════════════════════════════════ */
+.gs-snav-header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  flex-shrink: 0;
+  gap: var(--gs-prim-space-2, 8px);
+  overflow: hidden;
+}
+.gs-snav-hamburger {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--snav-item-r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--snav-item-color);
+  transition: background 0.15s;
+  padding: 0;
+}
+.gs-snav-hamburger:hover {
+  background: var(--snav-item-hov);
+}
+:host(.is-expanded) .gs-snav-hamburger {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.05s ease;
+}
+:host(:not(.is-expanded)) .gs-snav-hamburger {
+  opacity: 1;
+  pointer-events: all;
+  transition: opacity 0.12s ease 0.2s;
+}
+
+.gs-snav-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--gs-prim-space-2, 8px);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  max-width: 0;
+  transition:
+    opacity 0.2s ease 0.1s,
+    max-width var(--snav-ease);
+}
+:host(.is-expanded) .gs-snav-logo {
+  opacity: 1;
+  max-width: 200px;
+}
+.gs-snav-logo img {
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.gs-snav-close {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--snav-item-r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--snav-item-color);
+  margin-left: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease 0.15s,
+    background 0.15s;
+  padding: 0;
+}
+:host(.is-expanded) .gs-snav-close {
+  opacity: 1;
+  pointer-events: all;
+}
+.gs-snav-close:hover {
+  background: var(--snav-item-hov);
+}
+
+/* ═══ CONTENT ════════════════════════════════════════════════ */
+.gs-snav-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gs-prim-grey-200, #cbd5e1) transparent;
+}
+.gs-snav-content::-webkit-scrollbar {
+  width: 3px;
+}
+.gs-snav-content::-webkit-scrollbar-thumb {
+  background: var(--gs-prim-grey-200, #cbd5e1);
+  border-radius: 3px;
+}
+
+/* ═══ NAV ITEM ═══════════════════════════════════════════════ */
+.gs-snav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px;
+  border: none;
+  border-radius: var(--snav-item-r);
+  background: transparent;
+  font-family: var(--gs-prim-font-primary);
+  font-size: var(--gs-prim-font-size-md, 14px);
+  font-weight: var(--gs-prim-font-weight-semibold, 600);
+  color: var(--snav-item-color);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    gap var(--snav-ease),
+    justify-content 0s;
+  position: relative;
+}
+:host(.is-expanded) .gs-snav-item {
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 4px 8px;
+}
+.gs-snav-item:hover {
+  background: var(--snav-item-hov);
+}
+.gs-snav-item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--snav-focus-ring) inset;
+  border-radius: 8px;
+}
+.gs-snav-item--active {
+  background: var(--snav-item-sel) !important;
+  color: var(--snav-item-act) !important;
+}
+.gs-snav-item:disabled,
+.gs-snav-item[aria-disabled='true'] {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.gs-snav-icon {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+}
+.gs-snav-label {
+  flex: 1;
+  min-width: 0;
+  line-height: 20px;
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  transition:
+    opacity 0.18s ease 0.1s,
+    max-width var(--snav-ease);
+}
+:host(.is-expanded) .gs-snav-label {
+  opacity: 1;
+  max-width: 160px;
+}
+
+.gs-snav-chevron-r {
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  color: var(--gs-prim-grey-400, #64748b);
+  transition:
+    opacity 0.18s ease 0.1s,
+    max-width var(--snav-ease),
+    transform 0.2s ease;
+}
+:host(.is-expanded) .gs-snav-chevron-r {
+  opacity: 1;
+  max-width: 24px;
+}
+
+/* ═══ ACCORDION ═══════════════════════════════════════════════ */
+.gs-snav-group {
+  display: flex;
+  flex-direction: column;
+}
+.gs-snav-children {
+  display: flex;
+  flex-direction: column;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.gs-snav-group.is-open .gs-snav-children {
+  max-height: 400px;
+}
+.gs-snav-group.is-open > .gs-snav-item .gs-snav-chevron-r {
+  transform: rotate(90deg);
+  color: var(--snav-item-act);
+}
+.gs-snav-group.is-open > .gs-snav-item {
+  color: var(--snav-item-act);
+}
+.gs-snav-item--child {
+  padding-left: 42px !important;
+  font-size: var(--gs-prim-font-size-sm, 13px);
+  min-height: 32px;
+  border-left: 2px solid var(--snav-border);
+  margin-left: 20px;
+  border-radius: 0 var(--snav-item-r) var(--snav-item-r) 0;
+}
+.gs-snav-item--child.gs-snav-item--active {
+  border-left-color: var(--snav-item-act);
+}
+
+/* ═══ FOOTER ═════════════════════════════════════════════════ */
+.gs-snav-footer {
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+:host(.is-expanded) .gs-snav-footer {
+  flex-direction: row;
+  justify-content: center;
+  padding: 10px 12px;
+  gap: 4px;
+}
+
+.gs-snav-ftr-btn {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--snav-item-color);
+  position: relative;
+  transition: background 0.15s;
+  padding: 0;
+}
+.gs-snav-ftr-btn:hover {
+  background: var(--snav-item-hov);
+}
+.gs-snav-ftr-badge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gs-prim-red-500, #dc2625);
+  color: var(--gs-prim-white, #fff);
+  font-size: 8px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--snav-bg);
+}
+.gs-snav-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--gs-prim-blue-900, #001e4c);
+  color: var(--gs-prim-white, #fff);
+  font-family: var(--gs-prim-font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ═══ BACKDROP ═══════════════════════════════════════════════ */
+.gs-snav-backdrop {
+  position: absolute;
+  top: 0;
+  left: var(--snav-w-collapsed);
+  right: 0;
+  bottom: 0;
+  background: rgba(31, 41, 55, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--snav-ease);
+  z-index: 15;
+  cursor: pointer;
+  will-change: opacity;
+  transform: translateZ(0);
+}
+:host(.is-expanded) .gs-snav-backdrop {
+  opacity: 1;
+  pointer-events: all;
+}
